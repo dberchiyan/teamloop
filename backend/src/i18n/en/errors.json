@@ -1,0 +1,42 @@
+{
+  "common": {
+    "validationFailed": "Request validation failed.",
+    "invalidParameter": "One or more route parameters are invalid.",
+    "malformedRequest": "Request body is not valid JSON.",
+    "unsupportedMediaType": "Content-Type must be application/json.",
+    "forbidden": "You do not have permission to perform this action.",
+    "notFound": "The requested resource was not found.",
+    "concurrentModification": "This record was modified by someone else. Refresh and try again.",
+    "rateLimited": "Too many requests. Please wait before trying again.",
+    "upstreamUnavailable": "A required dependency is temporarily unavailable.",
+    "internalError": "An unexpected error occurred."
+  },
+  "auth": {
+    "unauthorized": "Authentication is required.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "invalidCredentials": "Invalid email or password.",
+    "accountDisabled": "This account has been deactivated.",
+    "emailTaken": "An account with this email already exists.",
+    "csrfInvalid": "Security token mismatch. Reload and try again."
+  },
+  "member": {
+    "emailTaken": "A member with this email already exists in this workspace.",
+    "cannotDeleteSelf": "You cannot remove your own account.",
+    "cannotDeactivateSelf": "You cannot deactivate your own account.",
+    "lastProjectManager": "At least one active project manager must remain in the workspace."
+  },
+  "team": {
+    "nameTaken": "A team with this name already exists.",
+    "memberNotFound": "Selected user does not belong to this workspace.",
+    "memberAlreadyInTeam": "This member is already part of the team.",
+    "hasProducts": "Reassign or delete products linked to this team before deleting it."
+  },
+  "product": {
+    "codeTaken": "A product with code {code} already exists.",
+    "teamNotFound": "The selected team does not exist."
+  },
+  "task": {
+    "assigneeNotInTeam": "Assignee must belong to the product team.",
+    "boardLimitReached": "This product board has reached the maximum task limit."
+  }
+}
