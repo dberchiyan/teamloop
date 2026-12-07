@@ -1,0 +1,253 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+
+jobs:
+  lint-and-typecheck:
+    name: lint & typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build -w @teamloop/contracts
+      - run: npm run format:check
+      - run: npm run lint -w @teamloop/contracts && npm run lint -w backend && npm run lint -w frontend
+      - run: npm run typecheck -w @teamloop/contracts && npm run typecheck -w backend && npm run typecheck -w frontend
+
+  security:
+    name: security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - name: Ensure no .env secrets are tracked in git
+        run: |
+          TRACKED_ENV=$(git ls-files '*.env' '*/.env' '.env.*' | grep -v '\.env\.example$' || true)
+          if [ -n "$TRACKED_ENV" ]; then
+            echo "Tracked .env file detected: $TRACKED_ENV"
+            exit 1
+          fi
+      - name: Run npm dependency audit (high+)
+        run: npm audit --audit-level=high
+      - name: Write security summary
+        if: success()
+        run: |
+          {
+            echo "## 🛡️ Security Checks"
+            echo ""
+            echo "| Check | Status |"
+            echo "| :--- | :---: |"
+            echo "| Tracked \`.env\` secrets scan | ✅ Clean |"
+            echo "| Dependency audit (\`npm audit --audit-level=high\`) | ✅ 0 high / critical |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: teamloop
+          POSTGRES_PASSWORD: teamloop_ci_password
+          POSTGRES_DB: teamloop_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U teamloop -d teamloop_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      APP_ENV: dev
+      PORT: 3000
+      CORS_ORIGINS: http://127.0.0.1:4173
+      TRUST_PROXY: 'false'
+      COOKIE_SECURE: 'false'
+      SESSION_IDLE_TIMEOUT_MINUTES: 30
+      SESSION_ABSOLUTE_TIMEOUT_MINUTES: 720
+      MAX_BODY_BYTES: 1048576
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: teamloop
+      DB_PASSWORD: teamloop_ci_password
+      DB_NAME: teamloop_test
+      DB_SSL: 'false'
+      DB_POOL_MAX: 10
+      DB_QUERY_LOG: 'false'
+      LOG_LEVEL: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build -w @teamloop/contracts
+      - name: Run backend unit tests
+        working-directory: backend
+        run: npx tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=unit-results.tap "src/**/*.unit.test.ts"
+      - name: Publish backend unit test summary
+        if: always()
+        working-directory: backend
+        run: npx tsx scripts/unit-summary.ts unit-results.tap
+      - run: npm run build -w backend
+      - run: npm run i18n:check -w backend
+      - run: npm run openapi:check -w backend
+      - run: npm run db:check -w backend
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build -w @teamloop/contracts
+      - run: npm run build -w frontend
+      - run: npm run i18n:check -w frontend
+      - run: npm run api:check -w frontend
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build -w @teamloop/contracts
+      - run: npm run format:check -w e2e
+      - run: npm run lint -w e2e
+      - run: npm run typecheck -w e2e
+
+  e2e-api:
+    name: e2e (api)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: teamloop
+          POSTGRES_PASSWORD: teamloop_ci_password
+          POSTGRES_DB: teamloop_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U teamloop -d teamloop_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      E2E_DATABASE_URL: postgresql://teamloop:teamloop_ci_password@127.0.0.1:5432/teamloop_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build -w @teamloop/contracts
+      - run: npm run test:api -w e2e
+      - name: Publish E2E API test summary
+        if: always()
+        run: npm run summary -w e2e -- --title="API"
+      - name: Upload E2E API artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-api-artifacts
+          path: |
+            e2e/test-results/
+            e2e/playwright-report/
+          retention-days: 7
+
+  e2e-ui:
+    name: e2e (ui)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: teamloop
+          POSTGRES_PASSWORD: teamloop_ci_password
+          POSTGRES_DB: teamloop_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U teamloop -d teamloop_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      E2E_DATABASE_URL: postgresql://teamloop:teamloop_ci_password@127.0.0.1:5432/teamloop_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - name: Determine Playwright version for browser cache
+        id: pw
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright Chromium browser
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install Playwright Chromium OS dependencies
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npm run build -w @teamloop/contracts
+      - run: npm run test:ui -w e2e
+      - name: Publish E2E UI test summary
+        if: always()
+        run: npm run summary -w e2e -- --title="UI (Chromium)"
+      - name: Upload E2E UI artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-ui-artifacts
+          path: |
+            e2e/test-results/
+            e2e/playwright-report/
+          retention-days: 7
