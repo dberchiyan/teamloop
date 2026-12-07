@@ -1,0 +1,25 @@
+{
+  "name": "e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "E2E_START_FRONTEND=0 playwright test --project=api",
+    "test:ui": "E2E_START_FRONTEND=1 playwright test --project=ui",
+    "summary": "tsx scripts/ci-summary.ts",
+    "lint": "eslint playwright.config.ts global-setup.ts scripts support tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "format:check": "prettier --ignore-path ../.prettierignore --check \"**/*.{ts,mjs,json}\""
+  },
+  "dependencies": {
+    "@teamloop/contracts": "0.1.0",
+    "argon2": "0.45.2",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1"
+  }
+}
