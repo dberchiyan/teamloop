@@ -1,0 +1,34 @@
+{
+  "required": "This field is required.",
+  "email": {
+    "invalid": "Enter a valid email address."
+  },
+  "password": {
+    "min": "Password must be at least 8 characters.",
+    "max": "Password must be at most 128 characters."
+  },
+  "string": {
+    "min": "Value is too short.",
+    "max": "Value is too long."
+  },
+  "number": {
+    "integer": "Enter a whole number.",
+    "min": "Value is too small.",
+    "max": "Value is too large."
+  },
+  "array": {
+    "max": "Too many selections."
+  },
+  "uuid": {
+    "invalid": "Select a valid option."
+  },
+  "instant": {
+    "invalid": "Invalid timestamp."
+  },
+  "date": {
+    "invalid": "Use YYYY-MM-DD date format."
+  },
+  "product": {
+    "codeInvalid": "Use 2–8 uppercase letters or digits starting with a letter."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "VALIDATION_FAILED": "Please review the highlighted fields.",
+  "MALFORMED_REQUEST": "The request could not be processed.",
+  "INVALID_PARAMETER": "Invalid identifier in the request.",
+  "UNAUTHORIZED": "Please sign in to continue.",
+  "SESSION_EXPIRED": "Your session expired. Please sign in again.",
+  "FORBIDDEN": "You do not have permission for this action.",
+  "RESOURCE_NOT_FOUND": "The requested item could not be found.",
+  "CONFLICT": "A conflicting record already exists.",
+  "CONCURRENT_MODIFICATION": "This item was updated elsewhere. Refresh and retry.",
+  "UNSUPPORTED_MEDIA_TYPE": "Unsupported request format.",
+  "BUSINESS_RULE_VIOLATED": "This action violates a workspace rule.",
+  "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+  "UPSTREAM_UNAVAILABLE": "Service temporarily unavailable. Please try again.",
+  "INTERNAL_ERROR": "An unexpected error occurred."
+}

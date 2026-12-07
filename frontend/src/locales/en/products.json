@@ -1,0 +1,38 @@
+{
+  "title": "Products",
+  "subtitle": "{{total}} products · {{active}} active",
+  "searchPlaceholder": "Filter products by name or code...",
+  "filterAll": "All",
+  "emptyTitle": "No products yet",
+  "emptyDescription": "Create a product linked to a team to unlock its 5-column Kanban board.",
+  "openBoard": "Open board",
+  "editProduct": "Edit product",
+  "deleteProduct": "Delete product",
+  "deleteConfirmTitle": "Delete {{name}}?",
+  "deleteConfirmDescription": "This permanently removes the product and all {{count}} tasks on its board.",
+  "deleteConfirmAction": "Delete product",
+  "createdToast": "Product {{code}} created",
+  "updatedToast": "Product updated",
+  "deletedToast": "Product deleted",
+  "card": {
+    "team": "Team",
+    "completion": "Completion",
+    "openTasks": "{{count}} open",
+    "doneTasks": "{{count}} done",
+    "noDescription": "No product brief added yet."
+  },
+  "form": {
+    "createTitle": "New product",
+    "editTitle": "Edit product",
+    "codeLabel": "Code",
+    "codePlaceholder": "TLP",
+    "nameLabel": "Product name",
+    "namePlaceholder": "Teamloop Web Studio",
+    "descriptionLabel": "Brief",
+    "descriptionPlaceholder": "What does this product deliver?",
+    "teamLabel": "Assigned team",
+    "teamPlaceholder": "Select a team",
+    "statusLabel": "Status",
+    "noTeamsHint": "Create a team in the Team tab first."
+  }
+}

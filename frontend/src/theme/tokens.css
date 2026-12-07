@@ -1,0 +1,162 @@
+:root {
+  --bg: oklch(0.921 0.004 106.5);
+  --card: oklch(0.959 0 0);
+  --card-2: oklch(0.945 0 0);
+  --card-3: oklch(0.13 0 0 / 0.059);
+  --row: oklch(0.935 0.003 17);
+  --raised: oklch(0.985 0 0);
+  --well: oklch(0.875 0.003 68);
+
+  --ink: oklch(0.145 0 0);
+  --ink-2: oklch(0.26 0 0);
+  --muted: oklch(0.455 0.002 68);
+  --line: oklch(0.13 0 0 / 0.075);
+  --line-2: oklch(0.13 0 0 / 0.155);
+
+  --accent: oklch(0.145 0 0);
+  --accent-hi: oklch(0.26 0 0);
+  --accent-ink: oklch(0.968 0 0);
+  --accent-soft: oklch(0.875 0.003 68);
+
+  --ink-card: oklch(0.13 0 0);
+  --ink-card-text: oklch(0.907 0 0);
+  --ink-card-muted: oklch(0.715 0 0);
+  --ink-card-line: oklch(1 0 0 / 0.09);
+  --ink-card-track: oklch(0.35 0 0);
+  --ink-card-fill: oklch(0.968 0 0);
+
+  --good: oklch(0.47 0.088 152);
+  --good-soft: oklch(0.47 0.088 152 / 0.12);
+  --warn: oklch(0.51 0.115 78);
+  --warn-soft: oklch(0.6 0.12 78 / 0.14);
+  --bad: oklch(0.48 0.145 25);
+  --bad-soft: oklch(0.48 0.145 25 / 0.1);
+  --info: oklch(0.47 0.07 254);
+  --info-soft: oklch(0.47 0.07 254 / 0.11);
+
+  --mark: oklch(0.865 0.004 68);
+  --scrim: oklch(0.18 0.006 68 / 0.36);
+
+  --role-pm: oklch(0.145 0 0);
+  --role-pm-ink: oklch(0.968 0 0);
+  --role-dev: oklch(0.495 0 0);
+  --role-dev-ink: oklch(0.968 0 0);
+  --role-qa: oklch(0.875 0.003 68);
+  --role-qa-ink: oklch(0.145 0 0);
+
+  --shadow-card: 0 1px 1px oklch(0.13 0 0 / 0.03), 0 16px 32px -22px oklch(0.13 0 0 / 0.3);
+  --shadow-lg: 0 2px 6px oklch(0.13 0 0 / 0.07), 0 34px 70px -26px oklch(0.13 0 0 / 0.4);
+  --shadow-task: 0 6px 14px -12px oklch(0.13 0 0 / 0.35);
+  --shadow-task-hover: 0 10px 20px -14px oklch(0.13 0 0 / 0.45);
+  --shadow-cta: 0 10px 20px -12px oklch(0.13 0 0 / 0.75);
+}
+
+.dark {
+  --bg: oklch(0.16 0 0);
+  --card: oklch(0.2 0 0);
+  --card-2: oklch(0.228 0 0);
+  --card-3: oklch(1 0 0 / 0.07);
+  --row: oklch(0.24 0 0);
+  --raised: oklch(0.268 0 0);
+  --well: oklch(0.29 0 0);
+
+  --ink: oklch(0.907 0 0);
+  --ink-2: oklch(0.835 0 0);
+  --muted: oklch(0.715 0 0);
+  --line: oklch(1 0 0 / 0.08);
+  --line-2: oklch(1 0 0 / 0.15);
+
+  --accent: oklch(0.907 0 0);
+  --accent-hi: oklch(0.968 0 0);
+  --accent-ink: oklch(0.145 0 0);
+  --accent-soft: oklch(0.29 0 0);
+
+  --ink-card: oklch(0.11 0 0);
+  --ink-card-text: oklch(0.907 0 0);
+  --ink-card-muted: oklch(0.715 0 0);
+  --ink-card-line: oklch(1 0 0 / 0.1);
+  --ink-card-track: oklch(0.35 0 0);
+  --ink-card-fill: oklch(0.968 0 0);
+
+  --good: oklch(0.79 0.09 154);
+  --good-soft: oklch(0.79 0.09 154 / 0.13);
+  --warn: oklch(0.79 0.115 80);
+  --warn-soft: oklch(0.79 0.115 80 / 0.13);
+  --bad: oklch(0.74 0.13 24);
+  --bad-soft: oklch(0.74 0.13 24 / 0.13);
+  --info: oklch(0.77 0.075 253);
+  --info-soft: oklch(0.77 0.075 253 / 0.13);
+
+  --mark: oklch(0.45 0 0);
+  --scrim: oklch(0 0 0 / 0.54);
+
+  --role-pm: oklch(0.907 0 0);
+  --role-pm-ink: oklch(0.145 0 0);
+  --role-dev: oklch(0.62 0 0);
+  --role-dev-ink: oklch(0.13 0 0);
+  --role-qa: oklch(0.35 0 0);
+  --role-qa-ink: oklch(0.907 0 0);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.4), 0 14px 30px -20px oklch(0 0 0 / 0.85);
+  --shadow-lg: 0 2px 6px oklch(0 0 0 / 0.5), 0 40px 80px -28px oklch(0 0 0 / 0.95);
+  --shadow-task: 0 6px 14px -12px oklch(0 0 0 / 0.7);
+  --shadow-task-hover: 0 10px 22px -14px oklch(0 0 0 / 0.85);
+  --shadow-cta: 0 10px 20px -12px oklch(0 0 0 / 0.9);
+}
+
+@theme {
+  --font-sans: 'Urbanist Variable', 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-paper: var(--bg);
+  --color-surface: var(--card);
+  --color-surface-2: var(--card-2);
+  --color-surface-3: var(--card-3);
+  --color-row: var(--row);
+  --color-raised: var(--raised);
+  --color-well: var(--well);
+
+  --color-fg: var(--ink);
+  --color-fg-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+
+  --color-brand: var(--accent);
+  --color-brand-strong: var(--accent-hi);
+  --color-brand-ink: var(--accent-ink);
+  --color-brand-soft: var(--accent-soft);
+
+  --color-ink-card: var(--ink-card);
+  --color-ink-card-fg: var(--ink-card-text);
+  --color-ink-card-muted: var(--ink-card-muted);
+  --color-ink-card-line: var(--ink-card-line);
+  --color-ink-card-track: var(--ink-card-track);
+  --color-ink-card-fill: var(--ink-card-fill);
+
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-mark: var(--mark);
+  --color-scrim: var(--scrim);
+
+  --max-width-page: 92.5rem;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-task: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 99px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-task: var(--shadow-task);
+  --shadow-task-hover: var(--shadow-task-hover);
+  --shadow-cta: var(--shadow-cta);
+}

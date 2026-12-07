@@ -1,0 +1,30 @@
+{
+  "title": "Studio",
+  "subtitle": "{{products}} products · {{teams}} teams · {{open}} open tasks",
+  "kpis": {
+    "delivery": "Delivery velocity",
+    "deliveryMeta": "{{done}} of {{total}} completed",
+    "activeProducts": "Active products",
+    "activeProductsMeta": "{{total}} total in studio",
+    "inFlight": "In progress",
+    "inFlightMeta": "{{review}} waiting for review",
+    "teamMembers": "Team capacity",
+    "teamMembersMeta": "{{teams}} active teams"
+  },
+  "sections": {
+    "liveProducts": "Live products",
+    "liveProductsSub": "Task distribution across all 5 board stages",
+    "focusCard": "Active delivery",
+    "focusLive": "Live workspace",
+    "focusEmpty": "Create a product and add tasks to track studio momentum.",
+    "teamRoster": "Who is building",
+    "teamRosterSub": "Assigned workload across developers, PMs, and QA",
+    "openBoard": "Open board",
+    "viewAllProducts": "All products",
+    "viewAllTeam": "Manage team",
+    "tasksDone_one": "{{count}} done",
+    "tasksDone_other": "{{count}} done",
+    "tasksOpen_one": "{{count}} open",
+    "tasksOpen_other": "{{count}} open"
+  }
+}

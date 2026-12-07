@@ -1,0 +1,74 @@
+{
+  "appName": "Teamloop",
+  "appTagline": "Product Studio",
+  "skipToContent": "Skip to content",
+  "nav": {
+    "overview": "Overview",
+    "products": "Products",
+    "board": "Board",
+    "team": "Team"
+  },
+  "actions": {
+    "new": "New",
+    "newTask": "New task",
+    "newProduct": "New product",
+    "newTeam": "New team",
+    "newMember": "Add member",
+    "save": "Save changes",
+    "create": "Create",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "retry": "Try again",
+    "close": "Close",
+    "signOut": "Sign out",
+    "search": "Search...",
+    "toggleTheme": "Toggle color theme",
+    "openMenu": "Open account menu",
+    "backToOverview": "Back to overview"
+  },
+  "roles": {
+    "project_manager": "Project Manager",
+    "developer": "Developer",
+    "qa": "QA"
+  },
+  "rolesShort": {
+    "project_manager": "PM",
+    "developer": "Dev",
+    "qa": "QA"
+  },
+  "statuses": {
+    "backlog": "Backlog",
+    "todo": "To Do",
+    "in_progress": "In Progress",
+    "in_review": "In Review",
+    "done": "Done"
+  },
+  "priorities": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "productStatuses": {
+    "active": "Active",
+    "paused": "Paused",
+    "archived": "Archived"
+  },
+  "finder": {
+    "placeholder": "Jump to a product, team, or page...",
+    "goTo": "Go to",
+    "products": "Products",
+    "teams": "Teams",
+    "empty": "No matching items.",
+    "moveHint": "move",
+    "openHint": "open",
+    "escHint": "esc"
+  },
+  "states": {
+    "errorTitle": "Something went wrong",
+    "errorDescription": "We could not load this data right now.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you are looking for does not exist or has moved.",
+    "sessionExpired": "Your session expired. Sign in to continue."
+  }
+}
