@@ -1,0 +1,11 @@
+node_modules/
+dist/
+package-lock.json
+.agents/
+AGENTS.md
+CONTEXT.md
+docs/
+backend/openapi.json
+frontend/src/shared/types/api.ts
+e2e/test-results/
+e2e/playwright-report/

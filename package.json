@@ -1,0 +1,33 @@
+{
+  "name": "teamloop",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/contracts",
+    "backend",
+    "frontend",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run build -w @teamloop/contracts && npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck -w @teamloop/contracts && npm run typecheck -w backend && npm run typecheck -w frontend && npm run typecheck -w e2e",
+    "lint": "npm run lint -w @teamloop/contracts && npm run lint -w backend && npm run lint -w frontend && npm run lint -w e2e",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
