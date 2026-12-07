@@ -27,18 +27,20 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await expect(page.getByRole('heading', { name: 'Team', exact: true })).toBeVisible();
 
     await page.getByRole('button', { name: 'Add member' }).click();
-    await page.getByLabel('Full name').fill('Taras Melnyk');
-    await page.getByLabel('Work email').fill(`taras-${tag}@teamloop.test`);
-    await page.getByLabel('Temporary password').fill(password);
-    await page.getByRole('button', { name: 'Create' }).click();
-    await expect(page.getByRole('dialog')).toBeHidden();
+    const memberDialog = page.getByRole('dialog');
+    await memberDialog.getByLabel('Full name', { exact: true }).fill('Taras Melnyk');
+    await memberDialog.getByLabel('Work email', { exact: true }).fill(`taras-${tag}@teamloop.test`);
+    await memberDialog.getByLabel('Temporary password', { exact: true }).fill(password);
+    await memberDialog.getByRole('button', { name: 'Create' }).click();
+    await expect(memberDialog).toBeHidden();
 
     await expect(page.getByRole('button', { name: 'New team' }).first()).toBeVisible();
     await page.getByRole('button', { name: 'New team' }).first().click();
-    await page.getByLabel('Team name').fill(`Platform ${tag}`);
-    await page.getByLabel('Focus').fill('Core web product');
-    await page.getByRole('button', { name: /Taras Melnyk/ }).click();
-    await page.getByRole('button', { name: 'Create' }).click();
+    const teamDialog = page.getByRole('dialog');
+    await teamDialog.getByLabel('Team name', { exact: true }).fill(`Platform ${tag}`);
+    await teamDialog.getByLabel('Focus', { exact: true }).fill('Core web product');
+    await teamDialog.getByRole('button', { name: /Taras Melnyk/ }).click();
+    await teamDialog.getByRole('button', { name: 'Create' }).click();
     await expect(page.getByRole('heading', { name: `Platform ${tag}` })).toBeVisible();
 
     // 2. Create a product linked to the team and open its Kanban board.
@@ -49,10 +51,11 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await expect(page.getByRole('heading', { name: 'Products', exact: true })).toBeVisible();
 
     await page.getByRole('button', { name: 'New product' }).first().click();
-    await page.getByLabel('Code').fill('WEB');
-    await page.getByLabel('Product name').fill(`Studio Web ${tag}`);
-    await page.getByLabel('Brief').fill('Customer web application');
-    await page.getByRole('button', { name: 'Create' }).click();
+    const productDialog = page.getByRole('dialog');
+    await productDialog.getByLabel('Code', { exact: true }).fill('WEB');
+    await productDialog.getByLabel('Product name', { exact: true }).fill(`Studio Web ${tag}`);
+    await productDialog.getByLabel('Brief', { exact: true }).fill('Customer web application');
+    await productDialog.getByRole('button', { name: 'Create' }).click();
     await expect(page.getByRole('heading', { name: `Studio Web ${tag}` })).toBeVisible();
 
     await page.getByRole('link', { name: 'Open board' }).first().click();
@@ -65,11 +68,12 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
 
     // 3. Create a task via the Backlog quick-add button and detached right drawer.
     await page.getByRole('button', { name: 'Add task to Backlog' }).click();
-    await page.getByLabel('Task title').fill('Ship Kanban board animations');
-    await page.getByRole('button', { name: 'High', exact: true }).click();
-    await page.getByRole('button', { name: 'Taras Melnyk' }).click();
-    await page.getByLabel('Description').fill('Smooth spring reflow and drawer transitions.');
-    await page.getByRole('button', { name: 'Create' }).click();
+    const taskDialog = page.getByRole('dialog');
+    await taskDialog.getByLabel('Task title', { exact: true }).fill('Ship Kanban board animations');
+    await taskDialog.getByRole('button', { name: 'High', exact: true }).click();
+    await taskDialog.getByRole('button', { name: 'Taras Melnyk' }).click();
+    await taskDialog.getByLabel('Description', { exact: true }).fill('Smooth spring reflow and drawer transitions.');
+    await taskDialog.getByRole('button', { name: 'Create' }).click();
 
     await expect(
       page.getByRole('region', { name: 'Backlog' }).getByRole('button', { name: /Ship Kanban board animations/ }),
