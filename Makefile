@@ -1,7 +1,8 @@
-.PHONY: install check test-e2e test-e2e-api test-e2e-ui dev-backend dev-frontend
+.PHONY: install check test-e2e test-e2e-api test-e2e-ui dev-backend dev-frontend dev-landing
 
 install:
 	npm ci
+	npx simple-git-hooks
 
 check:
 	npm run check
@@ -25,3 +26,6 @@ dev-backend:
 
 dev-frontend:
 	npm run dev -w frontend
+
+dev-landing:
+	npm run dev -w landing

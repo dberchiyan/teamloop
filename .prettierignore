@@ -9,3 +9,5 @@ backend/openapi.json
 frontend/src/shared/types/api.ts
 e2e/test-results/
 e2e/playwright-report/
+landing/.astro/
+landing/public/
