@@ -18,9 +18,9 @@ const buttonVariants = cva(
         iconInk: 'rounded-full bg-brand text-brand-ink shadow-cta hover:bg-brand-strong',
       },
       size: {
-        sm: 'h-9 px-3.5 text-[0.8125rem]',
-        md: 'h-10 px-4 text-[0.84375rem]',
-        lg: 'h-11 px-5 text-[0.875rem]',
+        sm: 'h-9 px-3.5 text-body-sm',
+        md: 'h-10 px-4 text-card-title',
+        lg: 'h-11 px-5 text-body',
         icon: 'h-11 w-11 p-0',
         iconSm: 'h-8 w-8 p-0 rounded-full',
       },

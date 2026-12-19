@@ -21,8 +21,7 @@ export const Providers = ({ children }: ProvidersProps): ReactNode => (
         toastOptions={{
           unstyled: true,
           classNames: {
-            toast:
-              'app-toast flex w-[min(27.5rem,calc(100vw-1.5rem))] items-center gap-3 px-4 py-3 text-[0.84375rem] font-semibold',
+            toast: 'app-toast text-card-title flex w-[min(27.5rem,calc(100%-1.5rem))] items-center gap-3 px-4 py-3',
             success: '[&_svg]:text-good',
             error: '[&_svg]:text-bad',
           },

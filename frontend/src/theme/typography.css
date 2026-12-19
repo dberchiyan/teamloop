@@ -66,6 +66,32 @@
     line-height: 1.35;
   }
 
+  .text-micro {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .text-card-title {
+    font-size: 0.84375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .text-code-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .text-brand {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
   .text-metric {
     font-size: clamp(1.5rem, 2.2vw, 2.125rem);
     font-weight: 600;

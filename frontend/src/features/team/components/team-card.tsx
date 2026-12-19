@@ -105,8 +105,8 @@ export const TeamCard = ({ team, allMembers, canManage, index, onEdit, onDelete 
               <div className="flex min-w-0 items-center gap-2.5">
                 <Avatar name={member.fullName} role={member.role} size="sm" />
                 <div className="min-w-0">
-                  <div className="truncate text-[0.84375rem] font-semibold text-fg">{member.fullName}</div>
-                  <div className="truncate text-[0.75rem] font-medium text-muted">{member.email}</div>
+                  <div className="truncate text-card-title text-fg">{member.fullName}</div>
+                  <div className="truncate text-caption font-medium text-muted">{member.email}</div>
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">

@@ -42,7 +42,7 @@ export const TabsBar = <T extends string>({
               onChange(item.value);
             }}
             className={cn(
-              'relative inline-flex h-[42px] cursor-pointer items-center gap-2 px-3 text-[0.84375rem] font-semibold transition-colors',
+              'relative inline-flex h-[42px] cursor-pointer items-center gap-2 px-3 text-card-title transition-colors',
               isActive ? 'text-fg' : 'text-muted hover:text-fg',
             )}
           >
@@ -50,7 +50,7 @@ export const TabsBar = <T extends string>({
             {item.count !== undefined ? (
               <span
                 className={cn(
-                  'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.6875rem] font-bold',
+                  'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-micro font-bold',
                   isActive ? 'bg-brand text-brand-ink' : 'bg-well text-fg',
                 )}
               >

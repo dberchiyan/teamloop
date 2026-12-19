@@ -163,7 +163,7 @@ export const ProductFormDialog = ({ open, onOpenChange, product, teams }: Produc
                 className="mt-1.5 uppercase"
                 {...createForm.register('code')}
               />
-              <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+              <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
                 {translateErr(createForm.formState.errors.code?.message)}
               </p>
             </div>
@@ -177,7 +177,7 @@ export const ProductFormDialog = ({ open, onOpenChange, product, teams }: Produc
               className="mt-1.5"
               {...(isEditing ? editForm.register('name') : createForm.register('name'))}
             />
-            <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+            <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
               {translateErr(
                 isEditing ? editForm.formState.errors.name?.message : createForm.formState.errors.name?.message,
               )}
@@ -241,7 +241,7 @@ export const ProductFormDialog = ({ open, onOpenChange, product, teams }: Produc
           />
         </div>
 
-        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-[0.8125rem] font-semibold text-bad">
+        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-body-sm font-semibold text-bad">
           {formError}
         </div>
       </form>

@@ -152,7 +152,7 @@ export const TeamFormDialog = ({ open, onOpenChange, team, members }: TeamFormDi
             className="mt-1.5"
             {...(isEditing ? editForm.register('name') : createForm.register('name'))}
           />
-          <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+          <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
             {translateErr(
               isEditing ? editForm.formState.errors.name?.message : createForm.formState.errors.name?.message,
             )}
@@ -184,7 +184,7 @@ export const TeamFormDialog = ({ open, onOpenChange, team, members }: TeamFormDi
                       toggleMember(member.id);
                     }}
                     className={cn(
-                      'inline-flex cursor-pointer items-center gap-2 rounded-pill px-2.5 py-1.5 text-[0.8125rem] font-semibold transition-colors',
+                      'inline-flex cursor-pointer items-center gap-2 rounded-pill px-2.5 py-1.5 text-body-sm font-semibold transition-colors',
                       isSelected ? 'bg-brand text-brand-ink' : 'bg-surface-2 text-fg app-hairline hover:bg-well',
                     )}
                   >
@@ -198,7 +198,7 @@ export const TeamFormDialog = ({ open, onOpenChange, team, members }: TeamFormDi
           </div>
         ) : null}
 
-        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-[0.8125rem] font-semibold text-bad">
+        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-body-sm font-semibold text-bad">
           {formError}
         </div>
       </form>

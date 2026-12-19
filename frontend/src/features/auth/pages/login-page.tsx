@@ -91,10 +91,8 @@ export const LoginPage = (): ReactNode => {
         <div className="flex items-center gap-3">
           <BrandMark />
           <div>
-            <div className="text-[1.3125rem] leading-none font-bold tracking-[-0.02em] text-fg">
-              {t('common:appName')}
-            </div>
-            <div className="mt-1 text-[0.6875rem] font-semibold text-muted">{t('common:appTagline')}</div>
+            <div className="text-brand leading-none font-bold text-fg">{t('common:appName')}</div>
+            <div className="mt-1 text-micro font-semibold text-muted">{t('common:appTagline')}</div>
           </div>
         </div>
         <ThemeToggle />
@@ -128,7 +126,7 @@ export const LoginPage = (): ReactNode => {
                 className="mt-1.5"
                 {...form.register('email')}
               />
-              <p id="login-email-error" className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+              <p id="login-email-error" className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
                 {translateFieldError(form.formState.errors.email?.message)}
               </p>
             </div>
@@ -145,12 +143,12 @@ export const LoginPage = (): ReactNode => {
                 className="mt-1.5"
                 {...form.register('password')}
               />
-              <p id="login-password-error" className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+              <p id="login-password-error" className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
                 {translateFieldError(form.formState.errors.password?.message)}
               </p>
             </div>
 
-            <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-[0.8125rem] font-semibold text-bad">
+            <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-body-sm font-semibold text-bad">
               {displayedError}
             </div>
 

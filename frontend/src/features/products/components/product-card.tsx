@@ -72,14 +72,14 @@ export const ProductCard = ({
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={cn(
-                'inline-flex h-6 items-center rounded-[7px] px-2 text-[0.75rem] font-bold tracking-[0.04em]',
+                'inline-flex h-6 items-center rounded-[7px] px-2 text-code-pill',
                 isFeatured ? 'bg-white/10 text-ink-card-fg' : 'bg-surface-2 text-fg app-hairline',
               )}
             >
               {product.code}
             </span>
             {isFeatured ? (
-              <span className="inline-flex h-6 items-center gap-1.5 rounded-[7px] bg-white/10 px-2.5 text-[0.75rem] font-semibold text-ink-card-fg">
+              <span className="inline-flex h-6 items-center gap-1.5 rounded-[7px] bg-white/10 px-2.5 text-caption font-semibold text-ink-card-fg">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-ink-card-fill" />
                 {t(`common:productStatuses.${product.status}`)}
               </span>
@@ -154,7 +154,7 @@ export const ProductCard = ({
                 transition={{ duration: 0.9, delay: 0.1 + index * MOTION.STAGGER_CARD, ease: MOTION.EASE_OUT_EXPO }}
               />
             </svg>
-            <span className={cn('absolute text-[0.6875rem] font-bold', isFeatured ? 'text-ink-card-fg' : 'text-fg')}>
+            <span className={cn('absolute text-micro font-bold', isFeatured ? 'text-ink-card-fg' : 'text-fg')}>
               {percent}%
             </span>
           </div>
@@ -166,7 +166,7 @@ export const ProductCard = ({
             isFeatured ? 'bg-white/[0.06] ring-1 ring-ink-card-line' : 'bg-surface-2 app-hairline',
           )}
         >
-          <div className="flex items-center justify-between text-[0.75rem] font-semibold">
+          <div className="flex items-center justify-between text-caption font-semibold">
             <span className={isFeatured ? 'text-ink-card-muted' : 'text-muted'}>
               {t('products:card.team')}:{' '}
               <strong className={isFeatured ? 'text-ink-card-fg' : 'text-fg'}>{product.teamName}</strong>
@@ -201,7 +201,7 @@ export const ProductCard = ({
         <Link
           to={productBoardPath(product.id)}
           className={cn(
-            'inline-flex h-9 items-center gap-1.5 rounded-pill px-3.5 text-[0.8125rem] font-semibold transition-colors',
+            'inline-flex h-9 items-center gap-1.5 rounded-pill px-3.5 text-body-sm font-semibold transition-colors',
             isFeatured
               ? 'bg-ink-card-fill text-ink-card hover:opacity-90'
               : 'bg-brand text-brand-ink shadow-cta hover:bg-brand-strong',

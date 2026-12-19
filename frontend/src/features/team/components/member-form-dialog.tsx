@@ -157,7 +157,7 @@ export const MemberFormDialog = ({ open, onOpenChange, member }: MemberFormDialo
             className="mt-1.5"
             {...(isEditing ? editForm.register('fullName') : createForm.register('fullName'))}
           />
-          <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+          <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
             {translateErr(
               isEditing ? editForm.formState.errors.fullName?.message : createForm.formState.errors.fullName?.message,
             )}
@@ -175,7 +175,7 @@ export const MemberFormDialog = ({ open, onOpenChange, member }: MemberFormDialo
                 className="mt-1.5"
                 {...createForm.register('email')}
               />
-              <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+              <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
                 {translateErr(createForm.formState.errors.email?.message)}
               </p>
             </div>
@@ -189,7 +189,7 @@ export const MemberFormDialog = ({ open, onOpenChange, member }: MemberFormDialo
                 className="mt-1.5"
                 {...createForm.register('password')}
               />
-              <p className="mt-1 min-h-[1rem] text-[0.75rem] font-semibold text-bad">
+              <p className="mt-1 min-h-[1rem] text-caption font-semibold text-bad">
                 {translateErr(createForm.formState.errors.password?.message)}
               </p>
             </div>
@@ -215,7 +215,7 @@ export const MemberFormDialog = ({ open, onOpenChange, member }: MemberFormDialo
         </div>
 
         {isEditing ? (
-          <label className="flex cursor-pointer items-center gap-2.5 pt-1 text-[0.875rem] font-semibold text-fg">
+          <label className="flex cursor-pointer items-center gap-2.5 pt-1 text-body font-semibold text-fg">
             <input
               type="checkbox"
               checked={editIsActive ?? true}
@@ -228,7 +228,7 @@ export const MemberFormDialog = ({ open, onOpenChange, member }: MemberFormDialo
           </label>
         ) : null}
 
-        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-[0.8125rem] font-semibold text-bad">
+        <div role="alert" aria-live="polite" className="min-h-[1.25rem] text-body-sm font-semibold text-bad">
           {formError}
         </div>
       </form>

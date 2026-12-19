@@ -125,7 +125,7 @@ export const ProductsPage = (): ReactNode => {
                   setStatusFilter(status);
                 }}
                 className={cn(
-                  'h-9 cursor-pointer rounded-pill px-3.5 text-[0.8125rem] font-semibold transition-colors',
+                  'h-9 cursor-pointer rounded-pill px-3.5 text-body-sm font-semibold transition-colors',
                   isActive ? 'bg-brand text-brand-ink' : 'bg-raised text-muted app-hairline hover:text-fg',
                 )}
               >

@@ -8,7 +8,7 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement>;
 export const Input = ({ className, ...props }: InputProps): ReactNode => (
   <input
     className={cn(
-      'h-11 w-full rounded-[11px] bg-raised px-3.5 text-base sm:text-[0.875rem] font-medium text-fg placeholder:text-muted app-hairline-2 transition-shadow focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50',
+      'h-11 w-full rounded-[11px] bg-raised px-3.5 text-base sm:text-sm font-medium text-fg placeholder:text-muted app-hairline-2 transition-shadow focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50',
       className,
     )}
     {...props}
@@ -21,7 +21,7 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 export const Textarea = ({ className, ...props }: TextareaProps): ReactNode => (
   <textarea
     className={cn(
-      'min-h-24 w-full resize-y rounded-[11px] bg-raised px-3.5 py-2.5 text-base sm:text-[0.875rem] font-medium text-fg placeholder:text-muted app-hairline-2 transition-shadow focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50',
+      'min-h-24 w-full resize-y rounded-[11px] bg-raised px-3.5 py-2.5 text-base sm:text-sm font-medium text-fg placeholder:text-muted app-hairline-2 transition-shadow focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50',
       className,
     )}
     {...props}

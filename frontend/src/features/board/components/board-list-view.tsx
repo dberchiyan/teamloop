@@ -48,7 +48,7 @@ export const BoardListView = ({ productName, tasks, onOpenTask }: BoardListViewP
             const isDone = task.status === TASK_STATUSES.DONE;
             return (
               <tr key={task.id} className="transition-colors hover:bg-surface-2">
-                <td className="px-5 py-3.5 text-[0.75rem] font-bold text-muted">{task.key}</td>
+                <td className="px-5 py-3.5 text-caption font-bold text-muted">{task.key}</td>
                 <td className="px-4 py-3.5">
                   <button
                     type="button"
@@ -56,7 +56,7 @@ export const BoardListView = ({ productName, tasks, onOpenTask }: BoardListViewP
                       onOpenTask(task);
                     }}
                     className={cn(
-                      'cursor-pointer text-left text-[0.875rem] font-semibold text-fg hover:underline underline-offset-4',
+                      'cursor-pointer text-left text-body font-semibold text-fg hover:underline underline-offset-4',
                       isDone && 'text-muted line-through',
                     )}
                   >
@@ -64,7 +64,7 @@ export const BoardListView = ({ productName, tasks, onOpenTask }: BoardListViewP
                   </button>
                 </td>
                 <td className="px-4 py-3.5">
-                  <span className="inline-flex items-center gap-2 text-[0.8125rem] font-semibold text-fg">
+                  <span className="inline-flex items-center gap-2 text-body-sm font-semibold text-fg">
                     <StatusDot status={task.status} />
                     {t(`common:statuses.${task.status}`)}
                   </span>
@@ -74,15 +74,15 @@ export const BoardListView = ({ productName, tasks, onOpenTask }: BoardListViewP
                 </td>
                 <td className="px-4 py-3.5">
                   {task.assignee ? (
-                    <span className="inline-flex items-center gap-2 text-[0.8125rem] font-semibold text-fg">
+                    <span className="inline-flex items-center gap-2 text-body-sm font-semibold text-fg">
                       <Avatar name={task.assignee.fullName} role={task.assignee.role} size="sm" />
                       {task.assignee.fullName}
                     </span>
                   ) : (
-                    <span className="text-[0.8125rem] font-medium text-muted">{t('board:unassigned')}</span>
+                    <span className="text-body-sm font-medium text-muted">{t('board:unassigned')}</span>
                   )}
                 </td>
-                <td className="px-5 py-3.5 text-right text-[0.8125rem] font-semibold text-muted">
+                <td className="px-5 py-3.5 text-right text-body-sm font-semibold text-muted">
                   {task.dueOn ? formatUtcDay(task.dueOn) : '—'}
                 </td>
               </tr>

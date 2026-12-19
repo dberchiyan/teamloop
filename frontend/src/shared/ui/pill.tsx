@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 
 const pillVariants = cva(
-  'inline-flex h-6 items-center gap-1.5 rounded-[7px] px-2.5 text-[0.75rem] font-semibold whitespace-nowrap',
+  'inline-flex h-6 items-center gap-1.5 rounded-[7px] px-2.5 text-caption font-semibold whitespace-nowrap',
   {
     variants: {
       tone: {

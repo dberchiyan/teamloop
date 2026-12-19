@@ -20,7 +20,7 @@ export const Tooltip = ({ content, children, disabled = false }: TooltipProps): 
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
           sideOffset={8}
-          className="z-[80] rounded-[9px] bg-ink-card px-2.5 py-1 text-[0.75rem] font-semibold text-ink-card-fg shadow-lg"
+          className="z-[80] rounded-[9px] bg-ink-card px-2.5 py-1 text-caption font-semibold text-ink-card-fg shadow-lg"
         >
           {content}
         </TooltipPrimitive.Content>

@@ -40,7 +40,7 @@ export const Select = ({
       aria-label={ariaLabel}
       className={cn(
         'inline-flex w-full cursor-pointer items-center justify-between gap-2 rounded-[11px] bg-raised px-3 font-semibold text-fg app-hairline-2 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-50 [&>span]:truncate',
-        size === 'sm' ? 'h-9 text-[0.8125rem]' : 'h-11 text-[0.875rem]',
+        size === 'sm' ? 'h-9 text-body-sm' : 'h-11 text-body',
         className,
       )}
     >
@@ -61,7 +61,7 @@ export const Select = ({
             <SelectPrimitive.Item
               key={option.value}
               value={option.value}
-              className="relative flex h-9 cursor-pointer items-center justify-between gap-2 rounded-[9px] px-2.5 text-[0.84375rem] font-semibold text-fg outline-none select-none data-[highlighted]:bg-surface-2 data-[state=checked]:bg-surface-3"
+              className="relative flex h-9 cursor-pointer items-center justify-between gap-2 rounded-[9px] px-2.5 text-card-title text-fg outline-none select-none data-[highlighted]:bg-surface-2 data-[state=checked]:bg-surface-3"
             >
               <span className="flex items-center gap-2 truncate">
                 {option.icon}

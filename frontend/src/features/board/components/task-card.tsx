@@ -59,15 +59,11 @@ export const TaskCard = ({ task, onOpen, onDragStartTask, onDragEndTask }: TaskC
         className="flex w-full cursor-pointer flex-col gap-2 rounded-task px-3.5 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[0.75rem] font-semibold text-muted">{task.productName}</span>
+          <span className="truncate text-caption font-semibold text-muted">{task.productName}</span>
           {task.priority === 'urgent' || task.priority === 'high' ? <PriorityPill priority={task.priority} /> : null}
         </div>
 
-        <p
-          className={cn('text-[0.84375rem] leading-[1.35] font-semibold text-fg', isDone && 'text-muted line-through')}
-        >
-          {task.title}
-        </p>
+        <p className={cn('text-card-title text-fg', isDone && 'text-muted line-through')}>{task.title}</p>
 
         <div className="mt-1 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
@@ -76,7 +72,7 @@ export const TaskCard = ({ task, onOpen, onDragStartTask, onDragEndTask }: TaskC
             ) : (
               <span
                 title={t('unassigned')}
-                className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full bg-surface-2 text-[0.6875rem] font-bold text-muted app-hairline"
+                className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full bg-surface-2 text-micro font-bold text-muted app-hairline"
               >
                 —
               </span>
@@ -85,7 +81,7 @@ export const TaskCard = ({ task, onOpen, onDragStartTask, onDragEndTask }: TaskC
             {task.dueOn ? (
               <span
                 className={cn(
-                  'inline-flex items-center gap-1 text-[0.75rem] font-semibold',
+                  'inline-flex items-center gap-1 text-caption font-semibold',
                   isOverdue ? 'text-bad' : 'text-muted',
                 )}
               >
@@ -95,7 +91,7 @@ export const TaskCard = ({ task, onOpen, onDragStartTask, onDragEndTask }: TaskC
             ) : null}
           </div>
 
-          <span className="shrink-0 text-[0.75rem] font-semibold text-muted">{task.key}</span>
+          <span className="shrink-0 text-caption font-semibold text-muted">{task.key}</span>
         </div>
       </button>
     </m.div>

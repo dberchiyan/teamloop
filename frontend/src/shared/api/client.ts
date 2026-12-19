@@ -10,11 +10,33 @@ const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const XSRF_COOKIE_NAME = 'XSRF-TOKEN';
 
 type SessionLostHandler = () => void;
+type ApiActivityListener = (timestampMs: number) => void;
+
 let sessionLostHandler: SessionLostHandler | undefined;
+const activityListeners = new Set<ApiActivityListener>();
+let lastApiActivityAt = Date.now();
 
 /** NAV-3: Register global handler invoked when an authenticated request receives 401. */
 export const setSessionLostHandler = (handler: SessionLostHandler | undefined): void => {
   sessionLostHandler = handler;
+};
+
+/** NAV-3: Subscribe to successful API response timestamps for idle-session tracking. */
+export const subscribeApiActivity = (listener: ApiActivityListener): (() => void) => {
+  activityListeners.add(listener);
+  return () => {
+    activityListeners.delete(listener);
+  };
+};
+
+/** NAV-3: Return the timestamp of the most recent authenticated API response. */
+export const getLastApiActivityAt = (): number => lastApiActivityAt;
+
+const recordApiActivity = (): void => {
+  lastApiActivityAt = Date.now();
+  for (const listener of activityListeners) {
+    listener(lastApiActivityAt);
+  }
 };
 
 const readCookie = (name: string): string | undefined => {
@@ -48,6 +70,8 @@ const authAndTimeoutMiddleware: Middleware = {
 
     if (response.status === HTTP_STATUS.UNAUTHORIZED && !isAuthProbe && sessionLostHandler) {
       sessionLostHandler();
+    } else if (response.ok) {
+      recordApiActivity();
     }
     return response;
   },

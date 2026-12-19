@@ -1,12 +1,11 @@
 import {
-  TASK_PRIORITY_VALUES,
   TASK_STATUS_VALUES,
   TASK_STATUSES,
   type TaskPriority,
   type TaskResponse,
   type TaskStatus,
 } from '@teamloop/contracts';
-import { Columns3, KanbanSquare, List, Plus, Search } from 'lucide-react';
+import { KanbanSquare, Plus } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
@@ -21,16 +20,13 @@ import { PageHeader } from '@/shared/components/page-header';
 import { RowSkeleton } from '@/shared/components/row-skeleton';
 import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 import { productBoardPath } from '@/shared/lib/paths';
-import { Input } from '@/shared/ui/input';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
 import { Select } from '@/shared/ui/select';
 
+import { BoardFiltersBar, type BoardViewMode } from '../components/board-filters-bar';
 import { BoardListView } from '../components/board-list-view';
 import { KanbanColumn } from '../components/kanban-column';
 import { TaskDrawer } from '../components/task-drawer';
 import { useBoardTasksQuery, useUpdateTaskMutation } from '../hooks/use-board-queries';
-
-type BoardViewMode = 'board' | 'list';
 
 /** 5-column Talmo Studio Product Kanban Board (backlog · todo · in_progress · in_review · done). */
 export const BoardPage = (): ReactNode => {
@@ -176,76 +172,17 @@ export const BoardPage = (): ReactNode => {
         }
       />
 
-      <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-wrap items-center gap-2.5">
-          <div className="relative w-full sm:w-64">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
-              strokeWidth={1.7}
-              aria-hidden="true"
-            />
-            <Input
-              id="board-search"
-              name="boardSearch"
-              aria-label={t('board:searchPlaceholder')}
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-              }}
-              placeholder={t('board:searchPlaceholder')}
-              className="h-9 pl-10 text-[0.8125rem]"
-            />
-          </div>
-
-          <div className="w-40">
-            <Select
-              size="sm"
-              ariaLabel={t('board:allPriorities')}
-              value={priorityFilter}
-              onValueChange={(val) => {
-                setPriorityFilter(val as TaskPriority | 'all');
-              }}
-              options={[
-                { value: 'all', label: t('board:allPriorities') },
-                ...TASK_PRIORITY_VALUES.map((p) => ({ value: p, label: t(`common:priorities.${p}`) })),
-              ]}
-            />
-          </div>
-
-          <div className="w-44">
-            <Select
-              size="sm"
-              ariaLabel={t('board:allAssignees')}
-              value={assigneeFilter}
-              onValueChange={setAssigneeFilter}
-              options={[
-                { value: 'all', label: t('board:allAssignees') },
-                { value: 'unassigned', label: t('board:unassigned') },
-                ...activeProduct.members.map((m) => ({ value: m.id, label: m.fullName })),
-              ]}
-            />
-          </div>
-        </div>
-
-        <SegmentedControl
-          layoutId="board-view-mode"
-          ariaLabel={t('board:title')}
-          value={viewMode}
-          onChange={setViewMode}
-          options={[
-            {
-              value: 'board',
-              label: t('board:viewBoard'),
-              icon: <Columns3 className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />,
-            },
-            {
-              value: 'list',
-              label: t('board:viewList'),
-              icon: <List className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />,
-            },
-          ]}
-        />
-      </div>
+      <BoardFiltersBar
+        members={activeProduct.members}
+        search={search}
+        priorityFilter={priorityFilter}
+        assigneeFilter={assigneeFilter}
+        viewMode={viewMode}
+        onSearchChange={setSearch}
+        onPriorityChange={setPriorityFilter}
+        onAssigneeChange={setAssigneeFilter}
+        onViewModeChange={setViewMode}
+      />
 
       {tasksQuery.isPending ? (
         <RowSkeleton rows={4} />

@@ -28,7 +28,7 @@ export const DropdownMenuItem = ({
 }: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>): ReactNode => (
   <DropdownMenuPrimitive.Item
     className={cn(
-      'flex h-[38px] cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 text-[0.84375rem] font-semibold text-fg outline-none select-none transition-colors data-[highlighted]:bg-surface-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+      'flex h-[38px] cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 text-card-title text-fg outline-none select-none transition-colors data-[highlighted]:bg-surface-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className,
     )}
     {...props}

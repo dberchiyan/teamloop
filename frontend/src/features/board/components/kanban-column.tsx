@@ -71,8 +71,8 @@ export const KanbanColumn = ({
       <div className="mb-2.5 flex items-center justify-between gap-2 px-1.5 pt-1">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status={status} />
-          <h2 className="truncate text-[0.84375rem] font-semibold text-fg">{label}</h2>
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-well px-1.5 text-[0.6875rem] font-bold text-fg">
+          <h2 className="truncate text-card-title text-fg">{label}</h2>
+          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-well px-1.5 text-micro font-bold text-fg">
             {tasks.length}
           </span>
         </div>
@@ -91,7 +91,7 @@ export const KanbanColumn = ({
 
       <div className="flex flex-1 flex-col gap-2">
         {tasks.length === 0 ? (
-          <div className="flex flex-1 items-center justify-center rounded-task border border-dashed border-line-2 px-3 py-8 text-center text-[0.75rem] font-semibold text-muted">
+          <div className="flex flex-1 items-center justify-center rounded-task border border-dashed border-line-2 px-3 py-8 text-center text-caption font-semibold text-muted">
             {t('board:emptyColumn')}
           </div>
         ) : (

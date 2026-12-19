@@ -111,14 +111,14 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps): Rea
           onKeyDown={handleKeyDown}
           placeholder={t('finder.placeholder')}
           aria-label={t('finder.placeholder')}
-          className="w-full bg-transparent text-[1.0625rem] font-semibold text-fg outline-none placeholder:text-muted"
+          className="w-full bg-transparent text-h3 font-semibold text-fg outline-none placeholder:text-muted"
         />
         <span className="app-kbd">{t('finder.escHint')}</span>
       </div>
 
       <div className="max-h-[52dvh] overflow-y-auto p-3">
         {filtered.length === 0 ? (
-          <p className="py-8 text-center text-[0.875rem] font-semibold text-muted">{t('finder.empty')}</p>
+          <p className="py-8 text-center text-body font-semibold text-muted">{t('finder.empty')}</p>
         ) : (
           groups.map((group) => {
             const items = filtered.filter((item) => item.group === group);
@@ -155,9 +155,9 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps): Rea
                             ) : (
                               <LayoutGrid className="h-4 w-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                             )}
-                            <span className="truncate text-[0.875rem] font-semibold">{item.label}</span>
+                            <span className="truncate text-body font-semibold">{item.label}</span>
                           </span>
-                          <span className="flex shrink-0 items-center gap-2 text-[0.75rem] font-semibold opacity-75">
+                          <span className="flex shrink-0 items-center gap-2 text-caption font-semibold opacity-75">
                             {item.meta ? <span>{item.meta}</span> : null}
                             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                           </span>
@@ -172,7 +172,7 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps): Rea
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-line bg-surface-2 px-5 py-2.5 text-[0.75rem] font-semibold text-muted">
+      <div className="flex items-center justify-between border-t border-line bg-surface-2 px-5 py-2.5 text-caption font-semibold text-muted">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="app-kbd">↑↓</span>

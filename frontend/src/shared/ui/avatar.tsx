@@ -10,10 +10,10 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-[26px] w-[26px] text-[0.6875rem]',
-        md: 'h-[34px] w-[34px] text-[0.75rem]',
-        nav: 'h-[42px] w-[42px] text-[0.8125rem]',
-        lg: 'h-12 w-12 text-[0.9375rem]',
+        sm: 'h-[26px] w-[26px] text-micro',
+        md: 'h-[34px] w-[34px] text-caption',
+        nav: 'h-[42px] w-[42px] text-body-sm',
+        lg: 'h-12 w-12 text-h4',
       },
       roleTone: {
         project_manager: 'bg-[var(--role-pm)] text-[var(--role-pm-ink)]',
@@ -79,7 +79,7 @@ export const AvatarStack = ({
       {overflow > 0 ? (
         <span
           className={cn(
-            'inline-flex h-[26px] w-[26px] items-center justify-center rounded-full text-[0.6875rem] font-bold',
+            'inline-flex h-[26px] w-[26px] items-center justify-center rounded-full text-micro font-bold',
             isOnInkCard ? 'bg-ink-card-track text-ink-card-fg' : 'bg-well text-fg',
             ringClass,
           )}

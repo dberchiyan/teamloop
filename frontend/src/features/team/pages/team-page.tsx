@@ -1,5 +1,5 @@
-import { type MemberResponse, type TeamResponse, USER_ROLE_VALUES, type UserRole } from '@teamloop/contracts';
-import { Plus, Search, UserPlus, Users } from 'lucide-react';
+import { type MemberResponse, type TeamResponse, type UserRole } from '@teamloop/contracts';
+import { Plus, UserPlus, Users } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
@@ -14,15 +14,13 @@ import { MagneticButton } from '@/shared/components/magnetic-button';
 import { PageHeader } from '@/shared/components/page-header';
 import { RowSkeleton } from '@/shared/components/row-skeleton';
 import { useDocumentTitle } from '@/shared/hooks/use-document-title';
-import { cn } from '@/shared/lib/cn';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
 import { TabsBar } from '@/shared/ui/tabs-bar';
 
-import { MemberCard } from '../components/member-card';
 import { MemberFormDialog } from '../components/member-form-dialog';
 import { TeamCard } from '../components/team-card';
 import { TeamFormDialog } from '../components/team-form-dialog';
+import { TeamPeopleSection } from '../components/team-people-section';
 import {
   useDeleteMemberMutation,
   useDeleteTeamMutation,
@@ -202,75 +200,21 @@ export const TeamPage = (): ReactNode => {
           </div>
         )
       ) : (
-        <div>
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:max-w-xs">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
-                strokeWidth={1.7}
-                aria-hidden="true"
-              />
-              <Input
-                id="team-search"
-                name="teamSearch"
-                aria-label={t('team:searchPlaceholder')}
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                }}
-                placeholder={t('team:searchPlaceholder')}
-                className="h-10 pl-10"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(['all', ...USER_ROLE_VALUES] as const).map((role) => {
-                const isActive = roleFilter === role;
-                return (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => {
-                      setRoleFilter(role);
-                    }}
-                    className={cn(
-                      'h-9 cursor-pointer rounded-pill px-3.5 text-[0.8125rem] font-semibold transition-colors',
-                      isActive ? 'bg-brand text-brand-ink' : 'bg-raised text-muted app-hairline hover:text-fg',
-                    )}
-                  >
-                    {role === 'all' ? t('team:allRoles') : t(`common:roles.${role}`)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {filteredMembers.length === 0 ? (
-            <EmptyState
-              icon={<Users className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />}
-              title={t('team:emptyPeopleTitle')}
-              description={t('team:emptyPeopleDescription')}
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredMembers.map((member, idx) => (
-                <MemberCard
-                  key={member.id}
-                  member={member}
-                  canManage={canManageMembers}
-                  isCurrentUser={currentUser?.id === member.id}
-                  index={idx}
-                  onEdit={(item) => {
-                    setMemberDialog((prev) => ({ open: true, member: item, key: prev.key + 1 }));
-                  }}
-                  onDelete={(item) => {
-                    setDeletingMember(item);
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+        <TeamPeopleSection
+          members={filteredMembers}
+          search={search}
+          roleFilter={roleFilter}
+          canManage={canManageMembers}
+          {...(currentUser?.id ? { currentUserId: currentUser.id } : {})}
+          onSearchChange={setSearch}
+          onRoleFilterChange={setRoleFilter}
+          onEdit={(item) => {
+            setMemberDialog((prev) => ({ open: true, member: item, key: prev.key + 1 }));
+          }}
+          onDelete={(item) => {
+            setDeletingMember(item);
+          }}
+        />
       )}
 
       <TeamFormDialog
