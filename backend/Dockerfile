@@ -5,6 +5,7 @@ COPY package.json package-lock.json ./
 COPY packages/contracts/package.json ./packages/contracts/
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
+COPY landing/package.json ./landing/
 COPY e2e/package.json ./e2e/
 
 RUN npm ci --workspace=@teamloop/contracts --workspace=backend --include-workspace-root=true
@@ -23,6 +24,7 @@ COPY package.json package-lock.json ./
 COPY packages/contracts/package.json ./packages/contracts/
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
+COPY landing/package.json ./landing/
 COPY e2e/package.json ./e2e/
 
 RUN npm ci --omit=dev --workspace=@teamloop/contracts --workspace=backend --include-workspace-root=false \
