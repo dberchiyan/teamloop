@@ -1,9 +1,10 @@
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { Logger } from 'pino';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import type { RouteAuthMiddlewares, RouteCatalog } from '../../common/http/router.js';
-import type { PasswordHasher } from '../../common/security/password-hasher.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import type { RouteAuthMiddlewares, RouteCatalog } from '#common/http/router.js';
+import type { PasswordHasher } from '#common/security/password-hasher.js';
+
 import type { AuthService } from '../auth/auth.service.js';
 import { MemberRepo } from './member.repo.js';
 import { createMemberRoutes } from './member.routes.js';

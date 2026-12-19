@@ -3,23 +3,44 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#common/*.js": {
+      "development": "./src/common/*.ts",
+      "types": "./src/common/*.ts",
+      "default": "./dist/common/*.js"
+    },
+    "#db/*.js": {
+      "development": "./src/db/*.ts",
+      "types": "./src/db/*.ts",
+      "default": "./dist/db/*.js"
+    },
+    "#i18n/*.json": {
+      "development": "./src/i18n/*.json",
+      "default": "./dist/i18n/*.json"
+    },
+    "#modules/*.js": {
+      "development": "./src/modules/*.ts",
+      "types": "./src/modules/*.ts",
+      "default": "./dist/modules/*.js"
+    }
+  },
   "scripts": {
-    "start:dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "start:dev": "tsx watch --conditions=development --env-file-if-exists=.env src/main.ts",
     "build": "tsc -p tsconfig.json",
     "start:prod": "node --env-file-if-exists=.env dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:unit": "tsx --test \"src/**/*.unit.test.ts\"",
+    "test:unit": "tsx --conditions=development --test \"src/**/*.unit.test.ts\"",
     "lint": "eslint src scripts",
     "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.ts\"",
-    "i18n:generate": "tsx scripts/i18n.ts generate",
-    "i18n:check": "tsx scripts/i18n.ts check",
-    "openapi:generate": "tsx --env-file-if-exists=.env scripts/openapi.ts generate",
-    "openapi:check": "tsx --env-file-if-exists=.env scripts/openapi.ts check",
-    "db:migrate:up": "tsx --env-file-if-exists=.env scripts/migrate.ts up",
-    "db:migrate:down": "tsx --env-file-if-exists=.env scripts/migrate.ts down",
-    "db:migrate:status": "tsx --env-file-if-exists=.env scripts/migrate.ts status",
-    "db:check": "tsx --env-file-if-exists=.env scripts/migrate.ts check",
-    "db:seed": "tsx --env-file-if-exists=.env src/db/seed.ts"
+    "i18n:generate": "tsx --conditions=development scripts/i18n.ts generate",
+    "i18n:check": "tsx --conditions=development scripts/i18n.ts check",
+    "openapi:generate": "tsx --conditions=development --env-file-if-exists=.env scripts/openapi.ts generate",
+    "openapi:check": "tsx --conditions=development --env-file-if-exists=.env scripts/openapi.ts check",
+    "db:migrate:up": "tsx --conditions=development --env-file-if-exists=.env scripts/migrate.ts up",
+    "db:migrate:down": "tsx --conditions=development --env-file-if-exists=.env scripts/migrate.ts down",
+    "db:migrate:status": "tsx --conditions=development --env-file-if-exists=.env scripts/migrate.ts status",
+    "db:check": "tsx --conditions=development --env-file-if-exists=.env scripts/migrate.ts check",
+    "db:seed": "tsx --conditions=development --env-file-if-exists=.env src/db/seed.ts"
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",

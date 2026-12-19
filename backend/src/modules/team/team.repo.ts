@@ -1,10 +1,10 @@
 import { TEAM_LIMITS, type UserRole, UserRoleSchema } from '@teamloop/contracts';
 import { and, asc, count, eq, inArray } from 'drizzle-orm';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { users } from '../../db/schema/auth.schema.js';
-import { products } from '../../db/schema/product.schema.js';
-import { teamMembers, teams } from '../../db/schema/team.schema.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { users } from '#db/schema/auth.schema.js';
+import { products } from '#db/schema/product.schema.js';
+import { teamMembers, teams } from '#db/schema/team.schema.js';
 
 export interface TeamMemberRecord {
   readonly id: string;

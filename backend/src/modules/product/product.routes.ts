@@ -16,9 +16,10 @@ import {
   respond,
   type RouteAuthMiddlewares,
   type RouteCatalog,
-} from '../../common/http/router.js';
-import { can } from '../../common/security/policies.js';
-import { getPrincipal, toActor } from '../../common/security/principal.js';
+} from '#common/http/router.js';
+import { can } from '#common/security/policies.js';
+import { getPrincipal, toActor } from '#common/security/principal.js';
+
 import type { ProductRecord } from './product.repo.js';
 import type { ProductService } from './product.service.js';
 

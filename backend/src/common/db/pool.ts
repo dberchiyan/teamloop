@@ -2,7 +2,8 @@ import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import type { Logger } from 'pino';
 
-import { dbSchema } from '../../db/schema/index.js';
+import { dbSchema } from '#db/schema/index.js';
+
 import type { AppConfig } from '../config/env.js';
 
 const CONNECTION_TIMEOUT_MS = 5_000;

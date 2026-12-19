@@ -1,7 +1,7 @@
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { AuthUserSchema, HTTP_STATUS, LoginRequestSchema, RegisterRequestSchema } from '@teamloop/contracts';
 
-import type { AppConfig } from '../../common/config/env.js';
+import type { AppConfig } from '#common/config/env.js';
 import {
   createRouter,
   defineRoute,
@@ -9,11 +9,12 @@ import {
   respond,
   type RouteAuthMiddlewares,
   type RouteCatalog,
-} from '../../common/http/router.js';
-import { can } from '../../common/security/policies.js';
-import { getPrincipal } from '../../common/security/principal.js';
-import { RateLimitName } from '../../common/security/rate-limit.service.js';
-import type { SessionCookies } from '../../common/security/session-cookies.js';
+} from '#common/http/router.js';
+import { can } from '#common/security/policies.js';
+import { getPrincipal } from '#common/security/principal.js';
+import { RateLimitName } from '#common/security/rate-limit.service.js';
+import type { SessionCookies } from '#common/security/session-cookies.js';
+
 import type { AuthService } from './auth.service.js';
 
 export interface AuthRoutesDeps {

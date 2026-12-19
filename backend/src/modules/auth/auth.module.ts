@@ -1,12 +1,13 @@
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { Logger } from 'pino';
 
-import type { AppConfig } from '../../common/config/env.js';
-import type { TxHost } from '../../common/db/tx-host.js';
-import type { RouteAuthMiddlewares, RouteCatalog } from '../../common/http/router.js';
-import type { PasswordHasher } from '../../common/security/password-hasher.js';
-import type { RateLimitService } from '../../common/security/rate-limit.service.js';
-import type { SessionCookies } from '../../common/security/session-cookies.js';
+import type { AppConfig } from '#common/config/env.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import type { RouteAuthMiddlewares, RouteCatalog } from '#common/http/router.js';
+import type { PasswordHasher } from '#common/security/password-hasher.js';
+import type { RateLimitService } from '#common/security/rate-limit.service.js';
+import type { SessionCookies } from '#common/security/session-cookies.js';
+
 import { AuthRepo } from './auth.repo.js';
 import { createAuthRoutes } from './auth.routes.js';
 import { AuthService } from './auth.service.js';

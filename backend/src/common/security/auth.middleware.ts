@@ -1,6 +1,7 @@
 import type { MiddlewareHandler } from 'hono';
 
-import type { AuthService } from '../../modules/auth/auth.service.js';
+import type { AuthService } from '#modules/auth/auth.service.js';
+
 import { ForbiddenException, SessionExpiredException, UnauthorizedException } from '../exception/api-exception.js';
 import { getOptionalPrincipal, type Principal, setPrincipal } from './principal.js';
 import type { SessionCookies } from './session-cookies.js';

@@ -1,5 +1,6 @@
-import errorsEn from '../../i18n/en/errors.json' with { type: 'json' };
-import validationEn from '../../i18n/en/validation.json' with { type: 'json' };
+import errorsEn from '#i18n/en/errors.json' with { type: 'json' };
+import validationEn from '#i18n/en/validation.json' with { type: 'json' };
+
 import type { I18nKey } from './keys.generated.js';
 
 type NestedRecord = { [key: string]: string | NestedRecord };

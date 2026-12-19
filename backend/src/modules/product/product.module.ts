@@ -1,8 +1,9 @@
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { Logger } from 'pino';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import type { RouteAuthMiddlewares, RouteCatalog } from '../../common/http/router.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import type { RouteAuthMiddlewares, RouteCatalog } from '#common/http/router.js';
+
 import { ProductRepo } from './product.repo.js';
 import { createProductRoutes } from './product.routes.js';
 import { ProductService } from './product.service.js';

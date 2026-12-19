@@ -3,14 +3,15 @@ import { randomBytes } from 'node:crypto';
 import { USER_ROLES, type UserRole } from '@teamloop/contracts';
 import type { Logger } from 'pino';
 
-import type { AppConfig } from '../../common/config/env.js';
-import { getRequestContext } from '../../common/context/request-context.js';
-import type { TxHost } from '../../common/db/tx-host.js';
-import type { PasswordHasher } from '../../common/security/password-hasher.js';
-import { limiterKey, RateLimitName, type RateLimitService } from '../../common/security/rate-limit.service.js';
-import { generateSecureToken, sha256Hex } from '../../common/security/token-hash.js';
-import { Clock } from '../../common/time/clock.js';
-import { MS_PER_MINUTE } from '../../common/time/units.js';
+import type { AppConfig } from '#common/config/env.js';
+import { getRequestContext } from '#common/context/request-context.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import type { PasswordHasher } from '#common/security/password-hasher.js';
+import { limiterKey, RateLimitName, type RateLimitService } from '#common/security/rate-limit.service.js';
+import { generateSecureToken, sha256Hex } from '#common/security/token-hash.js';
+import { Clock } from '#common/time/clock.js';
+import { MS_PER_MINUTE } from '#common/time/units.js';
+
 import { AuthError } from './auth.errors.js';
 import type { AuthRepo, SessionRecord } from './auth.repo.js';
 

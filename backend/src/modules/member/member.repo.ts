@@ -1,10 +1,10 @@
 import { TASK_STATUSES, USER_ROLES, type UserRole, UserRoleSchema } from '@teamloop/contracts';
 import { and, asc, count, eq, ilike, inArray, or, type SQL } from 'drizzle-orm';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { users } from '../../db/schema/auth.schema.js';
-import { tasks } from '../../db/schema/task.schema.js';
-import { teamMembers } from '../../db/schema/team.schema.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { users } from '#db/schema/auth.schema.js';
+import { tasks } from '#db/schema/task.schema.js';
+import { teamMembers } from '#db/schema/team.schema.js';
 
 export interface MemberRecord {
   readonly id: string;

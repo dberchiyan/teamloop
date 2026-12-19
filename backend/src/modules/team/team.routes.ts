@@ -18,9 +18,10 @@ import {
   respond,
   type RouteAuthMiddlewares,
   type RouteCatalog,
-} from '../../common/http/router.js';
-import { can } from '../../common/security/policies.js';
-import { getPrincipal, toActor } from '../../common/security/principal.js';
+} from '#common/http/router.js';
+import { can } from '#common/security/policies.js';
+import { getPrincipal, toActor } from '#common/security/principal.js';
+
 import type { TeamRecord } from './team.repo.js';
 import type { TeamService } from './team.service.js';
 

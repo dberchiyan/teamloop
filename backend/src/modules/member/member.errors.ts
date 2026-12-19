@@ -1,4 +1,4 @@
-import { BusinessRuleException, ConflictException } from '../../common/exception/api-exception.js';
+import { BusinessRuleException, ConflictException } from '#common/exception/api-exception.js';
 
 /** CORE-24: Member module domain error factory. */
 export const MemberError = {

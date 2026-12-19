@@ -1,9 +1,10 @@
 import type { Logger } from 'pino';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { ConcurrentModificationException, ResourceNotFoundException } from '../../common/exception/api-exception.js';
-import type { Actor } from '../../common/security/actor.js';
-import { Clock } from '../../common/time/clock.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { ConcurrentModificationException, ResourceNotFoundException } from '#common/exception/api-exception.js';
+import type { Actor } from '#common/security/actor.js';
+import { Clock } from '#common/time/clock.js';
+
 import { TeamError } from './team.errors.js';
 import type { TeamRecord, TeamRepo } from './team.repo.js';
 

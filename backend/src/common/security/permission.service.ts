@@ -1,9 +1,10 @@
 import { and, count, eq } from 'drizzle-orm';
 
-import { users } from '../../db/schema/auth.schema.js';
-import { products } from '../../db/schema/product.schema.js';
-import { tasks } from '../../db/schema/task.schema.js';
-import { teamMembers, teams } from '../../db/schema/team.schema.js';
+import { users } from '#db/schema/auth.schema.js';
+import { products } from '#db/schema/product.schema.js';
+import { tasks } from '#db/schema/task.schema.js';
+import { teamMembers, teams } from '#db/schema/team.schema.js';
+
 import type { TxHost } from '../db/tx-host.js';
 
 /** SEC-4: Centralised tenant-scoped ownership & membership checks used by route policies. */

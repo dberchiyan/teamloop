@@ -1,8 +1,8 @@
 import { type UserRole, UserRoleSchema } from '@teamloop/contracts';
 import { and, asc, eq, inArray, lte } from 'drizzle-orm';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { sessions, tenants, users } from '../../db/schema/auth.schema.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { sessions, tenants, users } from '#db/schema/auth.schema.js';
 
 export interface AuthUserRecord {
   readonly id: string;

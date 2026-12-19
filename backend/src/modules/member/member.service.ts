@@ -1,11 +1,12 @@
 import { USER_ROLES, type UserRole } from '@teamloop/contracts';
 import type { Logger } from 'pino';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { ConcurrentModificationException, ResourceNotFoundException } from '../../common/exception/api-exception.js';
-import type { Actor } from '../../common/security/actor.js';
-import type { PasswordHasher } from '../../common/security/password-hasher.js';
-import { Clock } from '../../common/time/clock.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { ConcurrentModificationException, ResourceNotFoundException } from '#common/exception/api-exception.js';
+import type { Actor } from '#common/security/actor.js';
+import type { PasswordHasher } from '#common/security/password-hasher.js';
+import { Clock } from '#common/time/clock.js';
+
 import type { AuthService } from '../auth/auth.service.js';
 import { MemberError } from './member.errors.js';
 import type { MemberFilter, MemberRecord, MemberRepo } from './member.repo.js';

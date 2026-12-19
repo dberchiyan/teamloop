@@ -10,12 +10,12 @@ import {
 } from '@teamloop/contracts';
 import { and, asc, count, eq, inArray } from 'drizzle-orm';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import type { Actor } from '../../common/security/actor.js';
-import { users } from '../../db/schema/auth.schema.js';
-import { products } from '../../db/schema/product.schema.js';
-import { tasks } from '../../db/schema/task.schema.js';
-import { teamMembers, teams } from '../../db/schema/team.schema.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import type { Actor } from '#common/security/actor.js';
+import { users } from '#db/schema/auth.schema.js';
+import { products } from '#db/schema/product.schema.js';
+import { tasks } from '#db/schema/task.schema.js';
+import { teamMembers, teams } from '#db/schema/team.schema.js';
 
 export interface ProductMemberRecord {
   readonly id: string;

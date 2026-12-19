@@ -24,6 +24,18 @@ export default tseslint.config(
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       'no-console': 'error',
       'no-magic-numbers': ['error', { ignore: [-1, 0, 1, 2], ignoreArrayIndexes: true, ignoreDefaultValues: true }],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['../../*'],
+              message:
+                '02-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
+            },
+          ],
+        },
+      ],
       'no-restricted-syntax': [
         'error',
         { selector: 'TSEnumDeclaration', message: 'Use as const objects instead of enum.' },
@@ -52,11 +64,16 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ['**/common/security/principal*'],
+              group: ['../../*'],
+              message:
+                '02-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
+            },
+            {
+              group: ['#common/security/principal*', '**/common/security/principal*'],
               message: 'CORE-25: Services and repos must use Actor, never Principal.',
             },
             {
-              group: ['../*/*.repo*', '../*/*.routes*'],
+              group: ['#modules/*/*.repo*', '#modules/*/*.routes*', '../*/*.repo*', '../*/*.routes*'],
               message: 'CORE-16: Cross-module access is allowed via services only.',
             },
           ],

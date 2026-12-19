@@ -1,4 +1,4 @@
-import { BusinessRuleException } from '../../common/exception/api-exception.js';
+import { BusinessRuleException } from '#common/exception/api-exception.js';
 
 /** CORE-24: Task module domain error factory. */
 export const TaskError = {

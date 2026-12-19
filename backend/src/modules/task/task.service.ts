@@ -1,10 +1,11 @@
 import { TASK_LIMITS, type TaskPriority, type TaskStatus } from '@teamloop/contracts';
 import type { Logger } from 'pino';
 
-import type { TxHost } from '../../common/db/tx-host.js';
-import { ConcurrentModificationException, ResourceNotFoundException } from '../../common/exception/api-exception.js';
-import type { Actor } from '../../common/security/actor.js';
-import { Clock } from '../../common/time/clock.js';
+import type { TxHost } from '#common/db/tx-host.js';
+import { ConcurrentModificationException, ResourceNotFoundException } from '#common/exception/api-exception.js';
+import type { Actor } from '#common/security/actor.js';
+import { Clock } from '#common/time/clock.js';
+
 import { TaskError } from './task.errors.js';
 import { diffPositionUpdates, reorderColumnIds } from './task.position.js';
 import type { TaskFilter, TaskRecord, TaskRepo } from './task.repo.js';
