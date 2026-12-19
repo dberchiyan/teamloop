@@ -16,6 +16,7 @@
     },
     "#i18n/*.json": {
       "development": "./src/i18n/*.json",
+      "types": "./src/i18n/*.json",
       "default": "./dist/i18n/*.json"
     },
     "#modules/*.js": {

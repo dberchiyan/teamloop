@@ -108,7 +108,7 @@ export const AppLayout = (): ReactNode => {
             <Link to={PATHS.HOME} className="flex shrink-0 items-center gap-3">
               <BrandMark />
               <div className="hidden sm:block">
-                <div className="text-brand leading-none font-bold text-fg">{t('appName')}</div>
+                <div className="text-wordmark leading-none font-bold text-fg">{t('appName')}</div>
                 <div className="mt-1 hidden text-micro font-semibold text-muted lg:block">
                   {user?.tenantName ?? t('appTagline')}
                 </div>

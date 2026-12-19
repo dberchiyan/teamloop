@@ -91,7 +91,7 @@ export const LoginPage = (): ReactNode => {
         <div className="flex items-center gap-3">
           <BrandMark />
           <div>
-            <div className="text-brand leading-none font-bold text-fg">{t('common:appName')}</div>
+            <div className="text-wordmark leading-none font-bold text-fg">{t('common:appName')}</div>
             <div className="mt-1 text-micro font-semibold text-muted">{t('common:appTagline')}</div>
           </div>
         </div>
