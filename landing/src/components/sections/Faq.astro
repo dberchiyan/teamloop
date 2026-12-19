@@ -1,0 +1,178 @@
+---
+import { LANDING } from '@/content/landing';
+
+const { faq } = LANDING;
+---
+
+<section id="faq" class="section-block" aria-labelledby="faq-heading">
+  <div class="container-landing faq-layout">
+    <div class="section-head" data-reveal="head">
+      <div class="eyebrow-row">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="type-label text-muted">{faq.eyebrow}</span>
+      </div>
+      <h2 id="faq-heading" class="type-h2 section-title" data-line-group>
+        <span class="reveal-line-mask">
+          <span class="reveal-line-inner">{faq.titleLead}</span>
+        </span>
+        <span class="reveal-line-mask">
+          <span class="reveal-line-inner title-accent">{faq.titleAccent}</span>
+        </span>
+      </h2>
+      <p class="type-lede text-muted section-lede">{faq.lede}</p>
+    </div>
+
+    <div class="faq-list">
+      {faq.items.map((item, index) => (
+        <details class:list={['faq-item', `delay-${Math.min(index, 4)}`]} open={index === 0} data-reveal>
+          <summary class="faq-trigger">
+            <span>{item.question}</span>
+            <span class="faq-plus" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-block {
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 58rem) {
+    .faq-layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 58rem) {
+    .section-head {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .section-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .title-accent {
+    color: var(--brand);
+    display: block;
+  }
+
+  .section-lede {
+    margin: 0;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border-radius: 1.25rem;
+    background-color: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+    transition:
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item:hover {
+      box-shadow: inset 0 0 0 1px var(--line-2);
+    }
+  }
+
+  .faq-item[open] {
+    background-color: var(--raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      var(--shadow-card);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow-y: clip;
+      transition:
+        block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease,
+        content-visibility 0.35s allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  .faq-trigger {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .faq-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--raised);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+    background-color: var(--ink);
+    color: var(--raised);
+  }
+
+  .faq-answer {
+    margin: 0;
+    padding: 0 1.25rem 1.25rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import { TERMS_CONTENT } from '@/content/legal';
+import LegalLayout from '@/layouts/legal.astro';
+---
+
+<LegalLayout
+  content={TERMS_CONTENT}
+  path="/terms"
+  ogSlug="terms"
+  otherLink={{ label: 'Privacy Policy', href: '/privacy' }}
+/>

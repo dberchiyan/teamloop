@@ -1,0 +1,123 @@
+---
+import { LANDING } from '@/content/landing';
+import { SITE } from '@/content/site';
+
+const { closing } = LANDING;
+---
+
+<section class="section-closing" aria-labelledby="closing-heading" data-closing-sentinel>
+  <div class="container-landing">
+    <div class="panel-dark closing-panel" data-reveal="curtain">
+      <div class="closing-inner" data-reveal="head">
+        <div class="eyebrow-row">
+          <span class="eyebrow-rule-dark" aria-hidden="true"></span>
+          <span class="type-label closing-eyebrow">{closing.eyebrow}</span>
+        </div>
+
+        <h2 id="closing-heading" class="type-h2 closing-title" data-line-group>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner">{closing.titleLead}</span>
+          </span>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner closing-accent">{closing.titleAccent}</span>
+          </span>
+        </h2>
+
+        <p class="type-lede closing-lede">{closing.lede}</p>
+
+        <div class="closing-cta-row">
+          <a class="btn btn-brand" href={SITE.appRegisterPath}>
+            {SITE.primaryCtaLabel}
+          </a>
+          <a class="btn btn-on-dark" href={SITE.appLoginPath}>
+            {SITE.secondaryCtaLabel}
+          </a>
+        </div>
+
+        <p class="closing-note">{closing.note}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-closing {
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .closing-panel {
+    padding: clamp(2rem, 5vw, 4.25rem);
+  }
+
+  .closing-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 44rem;
+  }
+
+  .closing-eyebrow {
+    color: var(--ink-card-muted);
+  }
+
+  .closing-title {
+    margin: 0;
+    color: var(--ink-card-fg);
+  }
+
+  .closing-accent {
+    color: var(--ink-card-accent);
+    display: block;
+  }
+
+  .closing-lede {
+    margin: 0;
+    color: var(--ink-card-muted);
+  }
+
+  .closing-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .closing-note {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-card-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js-ready) .closing-inner .closing-cta-row {
+      opacity: 0;
+      transform: translateY(1rem);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 300ms,
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 300ms;
+    }
+
+    :global(html.js-ready) .closing-inner.is-revealed .closing-cta-row {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :global(html.js-ready) .closing-inner .closing-note {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 390ms,
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 390ms;
+    }
+
+    :global(html.js-ready) .closing-inner.is-revealed .closing-note {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

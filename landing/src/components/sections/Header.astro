@@ -1,0 +1,177 @@
+---
+import BrandMark from '@/components/ui/BrandMark.astro';
+import { SITE } from '@/content/site';
+---
+
+<header class="site-header">
+  <div class="container-landing">
+    <div class="header-pill">
+      <a class="brand-link" href="/" aria-label="Teamloop home">
+        <BrandMark size="md" />
+        <span class="brand-text">{SITE.name}</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <ul class="nav-list">
+          {SITE.nav.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-light header-signin" href={SITE.appLoginPath}>
+          {SITE.signInLabel}
+        </a>
+        <a class="btn btn-brand" href={SITE.appRegisterPath}>
+          {SITE.primaryCtaLabel}
+        </a>
+      </div>
+
+      <span class="scroll-progress" aria-hidden="true"></span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 40;
+    padding-top: 0.25rem;
+  }
+
+  .header-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.65rem 0.5rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in oklch, var(--card) 86%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 2.75rem;
+    padding-right: 0.4rem;
+  }
+
+  .brand-text {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  @media (min-width: 56rem) {
+    .header-nav {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      color 0.22s ease,
+      background-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .nav-link.is-active {
+    color: var(--ink);
+    background-color: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--ink);
+      background-color: var(--raised);
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-signin {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .header-signin {
+      display: inline-flex;
+    }
+  }
+
+  .scroll-progress {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 99px;
+    background-color: var(--brand);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  @keyframes header-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        animation-name: header-progress;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,266 @@
+---
+import { LANDING } from '@/content/landing';
+
+const { roles } = LANDING;
+---
+
+<section id="roles" class="section-block" aria-labelledby="roles-heading">
+  <div class="container-landing">
+    <div class="panel-dark roles-panel" data-reveal="curtain">
+      <div class="roles-head" data-reveal="head">
+        <div class="eyebrow-row">
+          <span class="eyebrow-rule-dark" aria-hidden="true"></span>
+          <span class="type-label roles-eyebrow">{roles.eyebrow}</span>
+        </div>
+        <h2 id="roles-heading" class="type-h2 roles-title" data-line-group>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner">{roles.titleLead}</span>
+          </span>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner roles-accent">{roles.titleAccent}</span>
+          </span>
+        </h2>
+        <p class="type-lede roles-lede">{roles.lede}</p>
+      </div>
+
+      <div class="roles-grid">
+        {roles.cards.map((card, index) => (
+          <article class:list={['role-card', `delay-${index}`]} data-reveal>
+            <span class="chip-dark role-badge">{card.badge}</span>
+            <h3 class="type-h3 role-title">{card.title}</h3>
+            <p class="role-summary">{card.summary}</p>
+            <ul class="role-perms">
+              {card.permissions.map((perm) => (
+                <li>{perm}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="security-band" data-reveal>
+        <h3 class="type-h3 security-heading">{roles.securityTitle}</h3>
+        <div class="security-grid">
+          {roles.securityFacts.map((fact, index) => (
+            <div class:list={['security-item', `delay-${index}`]} data-reveal>
+              <span class="type-label security-label">{fact.label}</span>
+              <span class="security-val">{fact.value}</span>
+              <p class="security-detail">{fact.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-block {
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+
+  .roles-panel {
+    padding: clamp(1.75rem, 4.5vw, 3.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .roles-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .roles-eyebrow {
+    color: var(--ink-card-muted);
+  }
+
+  .roles-title {
+    margin: 0;
+    color: var(--ink-card-fg);
+  }
+
+  .roles-accent {
+    color: var(--ink-card-accent);
+    display: block;
+  }
+
+  .roles-lede {
+    margin: 0;
+    color: var(--ink-card-muted);
+  }
+
+  .roles-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .roles-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .role-card {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background-color: var(--ink-card-2);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    transition:
+      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .role-card:hover {
+      transform: translateY(-3px);
+      background-color: oklch(0.2 0 0);
+      box-shadow: inset 0 0 0 1px oklch(0.81 0.115 154 / 0.42);
+    }
+  }
+
+  .role-badge {
+    color: var(--ink-card-accent);
+  }
+
+  .role-title {
+    margin: 0;
+    color: var(--ink-card-fg);
+  }
+
+  .role-summary {
+    margin: 0;
+    color: var(--ink-card-muted);
+    font-size: 0.9375rem;
+  }
+
+  .role-perms {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .role-perms li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-card-fg);
+  }
+
+  .role-perms li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.52rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--ink-card-accent);
+  }
+
+  .security-band {
+    position: relative;
+    z-index: 1;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .security-band::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background-color: var(--ink-card-line);
+    transform-origin: left center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js-ready) .security-band::before {
+      transform: scaleX(0);
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+    }
+
+    :global(html.js-ready) .security-band.is-revealed::before {
+      transform: scaleX(1);
+    }
+  }
+
+  .security-heading {
+    margin: 0;
+    color: var(--ink-card-fg);
+  }
+
+  .security-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 44rem) {
+    .security-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .security-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .security-item {
+    padding: 1.1rem 1.2rem;
+    border-radius: 1rem;
+    background-color: oklch(1 0 0 / 0.03);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .security-item:hover {
+      transform: translateY(-2px);
+      background-color: oklch(1 0 0 / 0.055);
+      box-shadow: inset 0 0 0 1px oklch(0.81 0.115 154 / 0.35);
+    }
+  }
+
+  .security-label {
+    color: var(--ink-card-muted);
+  }
+
+  .security-val {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink-card-accent);
+  }
+
+  .security-detail {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-card-muted);
+  }
+</style>

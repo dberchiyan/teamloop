@@ -1,0 +1,300 @@
+---
+import BrandMark from '@/components/ui/BrandMark.astro';
+import { SITE } from '@/content/site';
+
+const { footer } = SITE;
+---
+
+<footer class="site-footer">
+  <div class="container-landing">
+    <div class="card-paper footer-card" data-reveal>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="/" aria-label="Teamloop home">
+            <BrandMark size="md" />
+            <span class="footer-brand-name">{SITE.name}</span>
+          </a>
+          <p class="footer-tagline">{footer.tagline}</p>
+          <div class="footer-status">
+            <span class="footer-status-dot" aria-hidden="true"></span>
+            <span>{footer.statusLabel}</span>
+          </div>
+          <ul class="footer-stack" aria-label="Core architecture">
+            {footer.stack.map((tech) => (
+              <li class="footer-stack-chip">{tech}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-columns">
+          <nav class="footer-col" aria-label="Product sections">
+            <span class="type-label footer-col-heading">{footer.productHeading}</span>
+            <ul class="footer-list">
+              {SITE.nav.map((item) => (
+                <li>
+                  <a class="footer-link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Workspace links">
+            <span class="type-label footer-col-heading">{footer.workspaceHeading}</span>
+            <ul class="footer-list">
+              <li>
+                <a class="footer-link" href={SITE.appRegisterPath}>
+                  {SITE.primaryCtaLabel}
+                </a>
+              </li>
+              <li>
+                <a class="footer-link" href={SITE.appLoginPath}>
+                  {SITE.signInLabel}
+                </a>
+              </li>
+              <li>
+                <a class="footer-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub <span aria-hidden="true">↗</span>
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Legal">
+            <span class="type-label footer-col-heading">{footer.legalHeading}</span>
+            <ul class="footer-list">
+              {SITE.legalLinks.map((item) => (
+                <li>
+                  <a class="footer-link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">{footer.copyright}</p>
+        <a class="footer-top-btn" href="#main-content">
+          {footer.backToTopLabel}
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 0.5rem;
+    padding-bottom: 5.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .site-footer {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  .footer-card {
+    border-radius: var(--radius-panel);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  @media (min-width: 56rem) {
+    .footer-top {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+
+  .footer-brand-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .footer-tagline {
+    margin: 0;
+    max-width: 38ch;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .footer-status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .footer-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.15rem 0 0;
+    padding: 0;
+  }
+
+  .footer-stack-chip {
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--card-2);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .footer-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-col-heading {
+    color: var(--muted);
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 56rem) {
+    .footer-link {
+      min-height: 2.15rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-link:hover {
+      color: var(--brand);
+      transform: translateX(2px);
+    }
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .footer-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--raised);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-2);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  @media (min-width: 56rem) {
+    .footer-top-btn {
+      min-height: 2.25rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-top-btn:hover {
+      background-color: var(--ink);
+      color: var(--raised);
+      transform: translateY(-2px);
+    }
+  }
+</style>

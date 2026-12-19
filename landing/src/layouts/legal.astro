@@ -1,0 +1,149 @@
+---
+import Footer from '@/components/sections/Footer.astro';
+import Header from '@/components/sections/Header.astro';
+import type { LegalPageContent } from '@/content/legal';
+import { SITE } from '@/content/site';
+import BaseLayout from '@/layouts/base.astro';
+
+export interface Props {
+  readonly content: LegalPageContent;
+  readonly path: string;
+  readonly ogSlug: string;
+  readonly otherLink: { readonly label: string; readonly href: string };
+}
+
+const { content, path, ogSlug, otherLink } = Astro.props;
+const pageName = content.title.split('|')[0]?.trim() ?? content.title;
+---
+
+<BaseLayout
+  title={content.title}
+  description={content.description}
+  path={path}
+  ogSlug={ogSlug}
+  breadcrumbs={[
+    { name: SITE.name, path: '/' },
+    { name: pageName, path },
+  ]}
+>
+  <Header />
+  <main id="main-content" class="legal-main">
+    <div class="container-landing legal-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="/" class="crumb-link">
+          Home
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">{pageName}</span>
+      </nav>
+
+      <div class="eyebrow-row">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="type-label text-muted">
+          {content.eyebrow} · Updated {content.updatedOn}
+        </span>
+      </div>
+
+      <h1 class="type-h2 legal-title">{pageName}</h1>
+      <p class="type-lede text-muted legal-intro">{content.intro}</p>
+
+      <div class="legal-sections">
+        {content.sections.map((section) => (
+          <section class="card-paper legal-card">
+            <h2 class="type-h3 legal-sec-title">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p class="legal-paragraph">{paragraph}</p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <div class="legal-related">
+        <a class="btn btn-light" href="/">
+          Back to overview
+        </a>
+        <a class="btn btn-light" href={otherLink.href}>
+          {otherLink.label}
+        </a>
+        <a class="btn btn-brand" href={SITE.appRegisterPath}>
+          {SITE.primaryCtaLabel}
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .legal-main {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .legal-wrap {
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .crumb-link {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumb-current {
+    color: var(--ink);
+  }
+
+  .legal-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .legal-intro {
+    margin: 0;
+  }
+
+  .legal-sections {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .legal-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .legal-sec-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .legal-paragraph {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .legal-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+</style>

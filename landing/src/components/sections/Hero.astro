@@ -1,0 +1,557 @@
+---
+import HeroBoardScene from '@/components/mock/HeroBoardScene.astro';
+import { LANDING } from '@/content/landing';
+import { SITE } from '@/content/site';
+
+const { hero } = LANDING;
+---
+
+<section class="hero-section" aria-labelledby="hero-heading" data-hero-sentinel>
+  <div class="container-landing hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow-row" data-hero-reveal>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-label text-muted">{hero.eyebrow}</span>
+        </div>
+
+        <h1 id="hero-heading" class="type-hero hero-title" data-hero-reveal data-line-group>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner">{hero.titleLineOne}</span>
+          </span>
+          <span class="reveal-line-mask">
+            <span class="reveal-line-inner hero-accent">{hero.titleAccent}</span>
+          </span>
+        </h1>
+
+        <p class="type-lede text-muted hero-lede delay-1" data-hero-reveal>
+          {hero.lede}
+        </p>
+
+        <div class="hero-cta-row delay-2" data-hero-reveal>
+          <a class="btn btn-brand" href={SITE.appRegisterPath}>
+            {SITE.primaryCtaLabel}
+          </a>
+          <a class="btn btn-light" href={SITE.appLoginPath}>
+            {SITE.secondaryCtaLabel}
+          </a>
+        </div>
+
+        <p class="hero-hint delay-2" data-hero-reveal>
+          {hero.demoHint}
+        </p>
+
+        <ul class="proof-strip delay-3" aria-label="Core workspace guarantees" data-hero-reveal>
+          {hero.proof.map((item) => (
+            <li class="proof-item">
+              <span class="proof-val tabular-nums-clean">{item.value}</span>
+              <span class="proof-label">{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="panel-dark hero-pulse delay-2" aria-label="Live studio pulse preview" data-hero-reveal>
+        <div class="pulse-inner">
+          <div class="pulse-top">
+            <span class="pulse-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Studio pulse
+            </span>
+            <span class="pulse-tenant">OSDB Workspace</span>
+          </div>
+
+          <div class="pulse-hero-metric">
+            <div>
+              <span class="type-label pulse-kicker">Delivery velocity</span>
+              <div class="pulse-num-row">
+                <span class="pulse-big tabular-nums-clean" data-count-to="24" data-count-suffix="%">
+                  24%
+                </span>
+                <span class="pulse-delta">8 of 34 done</span>
+              </div>
+            </div>
+            <svg class="pulse-spark" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+              <path
+                class="spark-line"
+                d="M4 34 C 22 32, 30 22, 46 24 C 62 26, 72 14, 88 16 C 100 18, 108 8, 116 6"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              ></path>
+              <circle class="spark-halo" cx="116" cy="6" r="7" fill="currentColor"></circle>
+              <circle class="spark-tip" cx="116" cy="6" r="3.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+
+          <div class="pulse-stats">
+            <div class="pulse-stat">
+              <span class="pulse-stat-val tabular-nums-clean" data-count-to="4">
+                4
+              </span>
+              <span class="pulse-stat-lbl">Products</span>
+            </div>
+            <div class="pulse-stat">
+              <span class="pulse-stat-val tabular-nums-clean" data-count-to="3">
+                3
+              </span>
+              <span class="pulse-stat-lbl">Pods</span>
+            </div>
+            <div class="pulse-stat">
+              <span class="pulse-stat-val tabular-nums-clean" data-count-to="7">
+                7
+              </span>
+              <span class="pulse-stat-lbl">In progress</span>
+            </div>
+            <div class="pulse-stat">
+              <span class="pulse-stat-val tabular-nums-clean" data-count-to="13">
+                13
+              </span>
+              <span class="pulse-stat-lbl">Members</span>
+            </div>
+          </div>
+
+          <div class="pulse-products">
+            <div class="pulse-prod-row">
+              <span class="pulse-code">WRK</span>
+              <span class="pulse-name">Workus</span>
+              <span class="pulse-track">
+                <span class="pulse-fill w-pct-62"></span>
+              </span>
+              <span class="pulse-pod">Cobalt</span>
+            </div>
+            <div class="pulse-prod-row">
+              <span class="pulse-code">WKL</span>
+              <span class="pulse-name">Wickline</span>
+              <span class="pulse-track">
+                <span class="pulse-fill w-pct-38"></span>
+              </span>
+              <span class="pulse-pod">Vega</span>
+            </div>
+            <div class="pulse-prod-row">
+              <span class="pulse-code">CRN</span>
+              <span class="pulse-name">Carenote</span>
+              <span class="pulse-track">
+                <span class="pulse-fill w-pct-75"></span>
+              </span>
+              <span class="pulse-pod">Meridian</span>
+            </div>
+            <div class="pulse-prod-row">
+              <span class="pulse-code">KHV</span>
+              <span class="pulse-name">Keyhaven</span>
+              <span class="pulse-track">
+                <span class="pulse-fill w-pct-25"></span>
+              </span>
+              <span class="pulse-pod">Meridian</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero-scene-wrap delay-3" data-hero-reveal>
+      <HeroBoardScene label={hero.sceneLabel} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    min-height: calc(100svh - 4.75rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: stretch;
+  }
+
+  @media (min-width: 62rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .hero-accent {
+    color: var(--brand);
+  }
+
+  .hero-lede {
+    margin: 0;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero-hint {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    width: 100%;
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .proof-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 1rem;
+    background-color: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .proof-item:hover {
+      transform: translateY(-2px);
+      background-color: var(--raised);
+      box-shadow:
+        inset 0 0 0 1px var(--line-2),
+        var(--shadow-card);
+    }
+  }
+
+  .proof-val {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .proof-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .hero-pulse {
+    padding: 1.35rem;
+    border-radius: var(--radius-card);
+  }
+
+  .pulse-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pulse-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pulse-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--ink-card-2);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-card-fg);
+  }
+
+  .pulse-dot {
+    position: relative;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--ink-card-accent);
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -0.2rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-card-accent);
+    opacity: 0;
+  }
+
+  .pulse-tenant {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-card-muted);
+  }
+
+  .pulse-hero-metric {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1rem;
+    background-color: var(--ink-card-2);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+  }
+
+  .pulse-kicker {
+    display: block;
+    color: var(--ink-card-muted);
+  }
+
+  .pulse-num-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .pulse-big {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink-card-fg);
+  }
+
+  .pulse-delta {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-card-accent);
+    white-space: nowrap;
+  }
+
+  .pulse-spark {
+    width: 7rem;
+    height: 2.5rem;
+    color: var(--ink-card-accent);
+    flex-shrink: 0;
+  }
+
+  .pulse-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .pulse-stat {
+    padding: 0.65rem 0.55rem;
+    border-radius: 0.85rem;
+    background-color: oklch(1 0 0 / 0.035);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12rem;
+  }
+
+  .pulse-stat-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink-card-fg);
+  }
+
+  .pulse-stat-lbl {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--ink-card-muted);
+  }
+
+  .pulse-products {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pulse-prod-row {
+    display: grid;
+    grid-template-columns: 2.75rem 4.75rem minmax(0, 1fr) 4.25rem;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    background-color: oklch(1 0 0 / 0.03);
+    box-shadow: inset 0 0 0 1px var(--ink-card-line);
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pulse-prod-row:hover {
+      background-color: oklch(1 0 0 / 0.065);
+      transform: translateX(3px);
+    }
+  }
+
+  .pulse-code {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--ink-card-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pulse-name {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-card-fg);
+  }
+
+  .pulse-track {
+    display: block;
+    height: 0.35rem;
+    border-radius: var(--radius-pill);
+    background-color: oklch(1 0 0 / 0.12);
+    overflow: hidden;
+  }
+
+  .pulse-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: var(--ink-card-accent);
+    transform-origin: left center;
+  }
+
+  .spark-halo {
+    opacity: 0.24;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .pulse-pod {
+    text-align: right;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-card-muted);
+  }
+
+  .hero-scene-wrap {
+    width: 100%;
+  }
+
+  @keyframes spark-draw {
+    from {
+      stroke-dashoffset: 160;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spark-beacon {
+    0%,
+    100% {
+      transform: scale(0.75);
+      opacity: 0.14;
+    }
+
+    50% {
+      transform: scale(1.25);
+      opacity: 0.42;
+    }
+  }
+
+  @keyframes pulse-radar {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.75;
+    }
+
+    70%,
+    100% {
+      transform: scale(2.15);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spark-line {
+      stroke-dasharray: 160;
+      animation: spark-draw 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+
+    .spark-halo {
+      animation: spark-beacon 2.8s ease-in-out 1.2s infinite;
+    }
+
+    .pulse-dot::after {
+      animation: pulse-radar 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .pulse-prod-row:nth-child(1) .pulse-fill {
+      animation: bar-grow 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+    }
+
+    .pulse-prod-row:nth-child(2) .pulse-fill {
+      animation: bar-grow 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    .pulse-prod-row:nth-child(3) .pulse-fill {
+      animation: bar-grow 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+    }
+
+    .pulse-prod-row:nth-child(4) .pulse-fill {
+      animation: bar-grow 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.64s both;
+    }
+  }
+</style>

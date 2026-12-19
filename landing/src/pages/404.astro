@@ -1,0 +1,74 @@
+---
+import Footer from '@/components/sections/Footer.astro';
+import Header from '@/components/sections/Header.astro';
+import { LANDING } from '@/content/landing';
+import { SITE } from '@/content/site';
+import BaseLayout from '@/layouts/base.astro';
+
+const { notFound } = LANDING;
+---
+
+<BaseLayout
+  title="Page not found | Teamloop"
+  description="The requested Teamloop page does not exist."
+  path="/404"
+  ogSlug="home"
+  noindex={true}
+>
+  <Header />
+  <main id="main-content" class="nf-main">
+    <div class="container-landing">
+      <section class="card-paper nf-card" aria-labelledby="nf-heading">
+        <div class="eyebrow-row">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-label text-muted">{notFound.eyebrow}</span>
+        </div>
+        <h1 id="nf-heading" class="type-h2 nf-title">
+          {notFound.title}
+        </h1>
+        <p class="type-lede text-muted nf-body">{notFound.body}</p>
+        <div class="nf-actions">
+          <a class="btn btn-brand" href="/">
+            {notFound.backLabel}
+          </a>
+          <a class="btn btn-light" href={SITE.appLoginPath}>
+            {SITE.signInLabel}
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .nf-main {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .nf-card {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .nf-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .nf-body {
+    margin: 0;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

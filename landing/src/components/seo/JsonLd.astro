@@ -1,0 +1,10 @@
+---
+export interface Props {
+  readonly data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+const safeJson = JSON.stringify(data).replaceAll('<', '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={safeJson} />

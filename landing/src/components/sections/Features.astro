@@ -1,0 +1,422 @@
+---
+import FeatureMock from '@/components/mock/FeatureMock.astro';
+import { LANDING } from '@/content/landing';
+
+const { features } = LANDING;
+---
+
+<section id="features" class="section-block" aria-labelledby="features-heading">
+  <div class="container-landing">
+    <div class="section-head" data-reveal="head">
+      <div class="eyebrow-row">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="type-label text-muted">{features.eyebrow}</span>
+      </div>
+      <h2 id="features-heading" class="type-h2 section-title" data-line-group>
+        <span class="reveal-line-mask">
+          <span class="reveal-line-inner">{features.titleLead}</span>
+        </span>
+        <span class="reveal-line-mask">
+          <span class="reveal-line-inner title-accent">{features.titleAccent}</span>
+        </span>
+      </h2>
+      <p class="type-lede text-muted section-lede">{features.lede}</p>
+    </div>
+
+    <div class="feature-stack">
+      {features.items.map((item, index) => {
+        const isReversed = index % 2 === 1;
+        const dialogId = `feature-dialog-${item.id}`;
+        const dialogTitleId = `feature-dialog-title-${item.id}`;
+        return (
+          <article class:list={['card-paper feature-card', isReversed && 'feature-card-reversed']} data-reveal>
+            <div class="feature-media">
+              <FeatureMock mock={item.mock} ariaLabel={item.mockAriaLabel} />
+            </div>
+
+            <div class="feature-body">
+              <span class="type-label text-muted">{item.eyebrow}</span>
+              <h3 class="type-h3 feature-title">{item.title}</h3>
+              <p class="feature-summary">{item.summary}</p>
+              <ul class="feature-points">
+                {item.highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <div class="feature-actions">
+                <button type="button" class="btn btn-light" data-dialog-open={dialogId}>
+                  {features.inspectLabel}
+                </button>
+              </div>
+            </div>
+
+            <dialog id={dialogId} class="feature-dialog" aria-labelledby={dialogTitleId} data-landing-dialog>
+              <div class="dialog-shell">
+                <div class="dialog-head">
+                  <div>
+                    <span class="type-label text-muted">{item.eyebrow}</span>
+                    <h3 id={dialogTitleId} class="type-h3 dialog-title">
+                      {item.dialogTitle}
+                    </h3>
+                  </div>
+                  <button type="button" class="btn btn-light dialog-close" data-dialog-close>
+                    {features.closeLabel}
+                  </button>
+                </div>
+
+                <p class="dialog-intro">{item.dialogIntro}</p>
+
+                <dl class="dialog-specs">
+                  {item.dialogSpecs.map((spec) => (
+                    <div class="spec-row">
+                      <dt class="spec-term">{spec.term}</dt>
+                      <dd class="spec-detail">{spec.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </dialog>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-block {
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .section-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .title-accent {
+    color: var(--brand);
+    display: block;
+  }
+
+  .section-lede {
+    margin: 0;
+  }
+
+  .feature-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.25rem;
+    align-items: center;
+    overflow: clip;
+    transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .feature-card:hover {
+      box-shadow:
+        inset 0 0 0 1px var(--line-2),
+        var(--shadow-lg);
+    }
+  }
+
+  @media (min-width: 58rem) {
+    .feature-card {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding: 2rem;
+    }
+
+    .feature-card-reversed .feature-media {
+      order: 2;
+    }
+
+    .feature-card-reversed .feature-body {
+      order: 1;
+    }
+  }
+
+  .feature-media {
+    min-width: 0;
+  }
+
+  @keyframes card-rise {
+    from {
+      translate: 0 1.25rem;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 58rem) and (prefers-reduced-motion: no-preference) {
+      .feature-media {
+        animation-name: card-rise;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+      }
+    }
+  }
+
+  .feature-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .feature-title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .feature-summary {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .feature-points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .feature-points li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .feature-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 2px;
+    background-color: var(--brand);
+  }
+
+  .feature-actions {
+    margin-top: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js-ready) .feature-card {
+      opacity: 0;
+      transform: translateY(2rem) scale(0.985);
+      filter: none;
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    :global(html.js-ready) .feature-card .feature-media {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+      clip-path: inset(0 6% 0 0 round 1.25rem);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+        clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+    }
+
+    :global(html.js-ready) .feature-card-reversed .feature-media {
+      transform: translateX(1.5rem);
+      clip-path: inset(0 0 0 6% round 1.25rem);
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-media {
+      opacity: 1;
+      transform: translateX(0);
+      clip-path: inset(0 0 0 0 round 1.25rem);
+    }
+
+    :global(html.js-ready) .feature-card .feature-body {
+      opacity: 0;
+      transform: translateX(1.25rem);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+    }
+
+    :global(html.js-ready) .feature-card-reversed .feature-body {
+      transform: translateX(-1.25rem);
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-body {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    :global(html.js-ready) .feature-card .feature-points li {
+      opacity: 0;
+      transform: translateY(0.6rem);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-points li {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-points li:nth-child(1) {
+      transition-delay: 260ms;
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-points li:nth-child(2) {
+      transition-delay: 340ms;
+    }
+
+    :global(html.js-ready) .feature-card.is-revealed .feature-points li:nth-child(3) {
+      transition-delay: 420ms;
+    }
+  }
+
+  .feature-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background-color: var(--card);
+    color: var(--ink);
+    max-width: 36rem;
+    width: calc(100% - 2rem);
+    box-shadow:
+      inset 0 0 0 1px var(--line-2),
+      var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+    transition:
+      opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
+  }
+
+  .feature-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .feature-dialog[open] {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.97);
+    }
+  }
+
+  .feature-dialog::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    transition:
+      background-color 0.28s ease,
+      backdrop-filter 0.28s ease,
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
+  }
+
+  .feature-dialog[open]::backdrop {
+    background-color: var(--scrim);
+    backdrop-filter: blur(5px);
+  }
+
+  @starting-style {
+    .feature-dialog[open]::backdrop {
+      background-color: transparent;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-dialog,
+    .feature-dialog::backdrop {
+      transition: none;
+    }
+  }
+
+  .dialog-shell {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dialog-title {
+    margin: 0.25rem 0 0;
+    color: var(--ink);
+  }
+
+  .dialog-close {
+    flex-shrink: 0;
+  }
+
+  .dialog-intro {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .dialog-specs {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .spec-row {
+    padding: 0.85rem 1rem;
+    border-radius: 1rem;
+    background-color: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .spec-term {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .spec-detail {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>

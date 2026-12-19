@@ -1,0 +1,305 @@
+---
+import '@/styles/global.css';
+
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { SITE } from '@/content/site';
+
+export interface BreadcrumbEntry {
+  readonly name: string;
+  readonly path: string;
+}
+
+export interface Props {
+  readonly title?: string;
+  readonly description?: string;
+  readonly path?: string;
+  readonly ogSlug?: string;
+  readonly noindex?: boolean;
+  readonly breadcrumbs?: readonly BreadcrumbEntry[];
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  path = '/',
+  ogSlug = 'home',
+  noindex = false,
+  breadcrumbs = [],
+} = Astro.props;
+
+const canonicalPath = path === '/' ? '' : path.replace(/\/+$/, '');
+const canonicalUrl = `${SITE.url}${canonicalPath}`;
+const ogImageUrl = `${SITE.url}/og/${ogSlug}.png`;
+const isNoindex = noindex || import.meta.env.LANDING_NOINDEX === 'true';
+
+const organizationLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/_landing/favicon.svg`,
+  sameAs: [SITE.githubUrl],
+};
+
+const websiteLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.defaultDescription,
+};
+
+const breadcrumbLd: Record<string, unknown> | null =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: `${SITE.url}${crumb.path === '/' ? '' : crumb.path}`,
+        })),
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {isNoindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link
+      rel="preload"
+      href="/_landing/fonts/urbanist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="icon" type="image/svg+xml" href="/_landing/favicon.svg" />
+    <meta name="theme-color" content="#e5e5e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <JsonLd data={organizationLd} />
+    <JsonLd data={websiteLd} />
+    {breadcrumbLd && <JsonLd data={breadcrumbLd} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
+    <slot />
+
+    <script>
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      const assignLineDelays = (): void => {
+        const groups = document.querySelectorAll<HTMLElement>('[data-line-group]');
+        for (const group of groups) {
+          const items = [...group.querySelectorAll<HTMLElement>('.reveal-line-inner')];
+          const tops = items.map((el) => Math.round(el.getBoundingClientRect().top));
+          const uniqueTops = [...new Set(tops)].sort((a, b) => a - b);
+          items.forEach((el, index) => {
+            const top = tops[index] ?? 0;
+            const lineIndex = Math.max(0, uniqueTops.indexOf(top));
+            el.style.setProperty('--line-delay', `${lineIndex * 110}ms`);
+          });
+        }
+      };
+
+      const animateCount = (el: HTMLElement): void => {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+        const target = Number(el.dataset.countTo ?? '0');
+        const suffix = el.dataset.countSuffix ?? '';
+        if (!Number.isFinite(target) || target <= 0) return;
+
+        const duration = 1050;
+        const start = performance.now();
+        const tick = (now: number): void => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = progress === 1 ? 1 : 1 - 2 ** (-10 * progress);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) {
+            window.requestAnimationFrame(tick);
+          }
+        };
+        window.requestAnimationFrame(tick);
+      };
+
+      const triggerCounters = (container: Element): void => {
+        if (container instanceof HTMLElement && container.hasAttribute('data-count-to')) {
+          animateCount(container);
+        }
+        const nested = container.querySelectorAll<HTMLElement>('[data-count-to]');
+        for (const el of nested) {
+          animateCount(el);
+        }
+      };
+
+      if (!reducedMotion) {
+        root.classList.add('js-ready');
+        assignLineDelays();
+
+        let resizeFrame = 0;
+        window.addEventListener(
+          'resize',
+          () => {
+            if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+            resizeFrame = window.requestAnimationFrame(assignLineDelays);
+          },
+          { passive: true },
+        );
+
+        const heroTargets = document.querySelectorAll<HTMLElement>('[data-hero-reveal]');
+        window.requestAnimationFrame(() => {
+          for (const el of heroTargets) {
+            el.classList.add('is-revealed');
+            triggerCounters(el);
+          }
+        });
+
+        const scrollTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  triggerCounters(entry.target);
+                  observer.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0.06, rootMargin: '0px 0px -4% 0px' },
+          );
+          for (const el of scrollTargets) {
+            observer.observe(el);
+          }
+        } else {
+          for (const el of scrollTargets) {
+            el.classList.add('is-revealed');
+            triggerCounters(el);
+          }
+        }
+
+        if (finePointer) {
+          const spotlightTargets = document.querySelectorAll<HTMLElement>('.panel-dark, [data-spotlight]');
+          for (const panel of spotlightTargets) {
+            let moveFrame = 0;
+            let nextX = 0;
+            let nextY = 0;
+            panel.addEventListener(
+              'pointermove',
+              (event) => {
+                const rect = panel.getBoundingClientRect();
+                nextX = event.clientX - rect.left;
+                nextY = event.clientY - rect.top;
+                if (moveFrame) return;
+                moveFrame = window.requestAnimationFrame(() => {
+                  moveFrame = 0;
+                  panel.style.setProperty('--spot-x', `${Math.round(nextX)}px`);
+                  panel.style.setProperty('--spot-y', `${Math.round(nextY)}px`);
+                });
+              },
+              { passive: true },
+            );
+          }
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link[href^="#"]')];
+        const sections = navLinks
+          .map((link) => {
+            const id = link.getAttribute('href')?.slice(1);
+            return id ? document.getElementById(id) : null;
+          })
+          .filter((el): el is HTMLElement => el !== null);
+
+        if (sections.length > 0) {
+          const spy = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const activeHref = `#${entry.target.id}`;
+                for (const link of navLinks) {
+                  link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
+                }
+              }
+            },
+            { rootMargin: '-32% 0px -56% 0px', threshold: 0 },
+          );
+          for (const section of sections) {
+            spy.observe(section);
+          }
+        }
+      }
+
+      const openTriggers = document.querySelectorAll<HTMLButtonElement>('[data-dialog-open]');
+      let lastTrigger: HTMLElement | null = null;
+
+      const closeDialog = (dialog: HTMLDialogElement): void => {
+        if (dialog.open) dialog.close();
+        document.body.classList.remove('dialog-open');
+        lastTrigger?.focus();
+        lastTrigger = null;
+      };
+
+      for (const trigger of openTriggers) {
+        trigger.addEventListener('click', () => {
+          const targetId = trigger.dataset.dialogOpen;
+          if (!targetId) return;
+          const dialog = document.getElementById(targetId);
+          if (!(dialog instanceof HTMLDialogElement)) return;
+          lastTrigger = trigger;
+          document.body.classList.add('dialog-open');
+          dialog.showModal();
+        });
+      }
+
+      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[data-landing-dialog]');
+      for (const dialog of dialogs) {
+        dialog.addEventListener('cancel', () => {
+          document.body.classList.remove('dialog-open');
+        });
+        dialog.addEventListener('close', () => {
+          document.body.classList.remove('dialog-open');
+          lastTrigger?.focus();
+          lastTrigger = null;
+        });
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) {
+            closeDialog(dialog);
+          }
+        });
+        const closeButtons = dialog.querySelectorAll<HTMLButtonElement>('[data-dialog-close]');
+        for (const button of closeButtons) {
+          button.addEventListener('click', () => closeDialog(dialog));
+        }
+      }
+    </script>
+  </body>
+</html>

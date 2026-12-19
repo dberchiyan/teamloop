@@ -41,7 +41,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['playwright.config.ts', 'global-setup.ts'],
+    files: ['playwright.config.ts', 'playwright.landing.config.ts', 'global-setup.ts'],
     rules: {
       'no-restricted-syntax': [
         'error',
