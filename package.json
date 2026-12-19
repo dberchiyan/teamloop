@@ -13,7 +13,6 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "prepare": "simple-git-hooks",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "npm run build -w @teamloop/contracts && npm run build -w backend && npm run build -w frontend && npm run build -w landing",
