@@ -1,4 +1,4 @@
-import { PRODUCT_STATUS_VALUES, type ProductResponse, type ProductStatus } from '@teamloop/contracts';
+import { PRODUCT_STATUS_VALUES, type ProductResponse } from '@teamloop/contracts';
 import { Layers, Plus, Search } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,7 @@ import { Input } from '@/shared/ui/input';
 import { ProductCard } from '../components/product-card';
 import { ProductFormDialog } from '../components/product-form-dialog';
 import { useDeleteProductMutation, useProductsQuery } from '../hooks/use-product-queries';
+import { useProductsParams } from '../hooks/use-products-params';
 
 /** Talmo Studio 3-column Products portfolio view with featured ink card and filter chips. */
 export const ProductsPage = (): ReactNode => {
@@ -32,8 +33,7 @@ export const ProductsPage = (): ReactNode => {
   const teamsQuery = useTeamsQuery();
   const deleteMutation = useDeleteProductMutation();
 
-  const [statusFilter, setStatusFilter] = useState<ProductStatus | 'all'>('all');
-  const [search, setSearch] = useState('');
+  const { statusFilter, search, setStatusFilter, setSearch } = useProductsParams();
   const [dialog, setDialog] = useState<{ open: boolean; product?: ProductResponse; key: number }>({
     open: false,
     key: 0,

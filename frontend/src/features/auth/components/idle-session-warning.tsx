@@ -16,7 +16,7 @@ const WARNING_LEAD_MS = 120_000;
 const MIN_WARNING_RATIO = 0.2;
 const CHECK_INTERVAL_MS = 15_000;
 
-/** NAV-3 & FE-01 #12: Warn signed-in users before idle session expiry and allow extending via /auth/me. */
+/** NAV-3: Warn signed-in users before idle session expiry and allow extending via /auth/me. */
 export const IdleSessionWarning = (): ReactNode => {
   const { t } = useTranslation('auth');
   const navigate = useNavigate();

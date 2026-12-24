@@ -10,6 +10,7 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
+        xs: 'h-5 w-5 text-micro',
         sm: 'h-[26px] w-[26px] text-micro',
         md: 'h-[34px] w-[34px] text-caption',
         nav: 'h-[42px] w-[42px] text-body-sm',

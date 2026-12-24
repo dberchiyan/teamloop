@@ -9,7 +9,6 @@
     "team": "Team"
   },
   "actions": {
-    "new": "New",
     "newTask": "New task",
     "newProduct": "New product",
     "newTeam": "New team",
@@ -25,6 +24,11 @@
     "toggleTheme": "Toggle color theme",
     "openMenu": "Open account menu",
     "backToOverview": "Back to overview"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark"
   },
   "roles": {
     "project_manager": "Project Manager",
@@ -48,6 +52,10 @@
     "medium": "Medium",
     "high": "High",
     "urgent": "Urgent"
+  },
+  "taskTypes": {
+    "task": "Task",
+    "story": "Story"
   },
   "productStatuses": {
     "active": "Active",

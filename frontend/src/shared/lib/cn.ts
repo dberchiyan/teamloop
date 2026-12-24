@@ -21,6 +21,7 @@ const twMerge = extendTailwindMerge({
         'caption',
         'micro',
         'card-title',
+        'story-title',
         'code-pill',
         'wordmark',
         'metric',

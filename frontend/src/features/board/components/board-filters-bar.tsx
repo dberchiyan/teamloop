@@ -1,5 +1,11 @@
-import { type MemberSummary, TASK_PRIORITY_VALUES, type TaskPriority } from '@teamloop/contracts';
-import { Columns3, List, Search } from 'lucide-react';
+import {
+  type MemberSummary,
+  TASK_PRIORITY_VALUES,
+  TASK_TYPES,
+  type TaskPriority,
+  type TaskType,
+} from '@teamloop/contracts';
+import { BookOpen, CheckSquare, Columns3, List, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,28 +13,34 @@ import { Input } from '@/shared/ui/input';
 import { SegmentedControl } from '@/shared/ui/segmented-control';
 import { Select } from '@/shared/ui/select';
 
-export type BoardViewMode = 'board' | 'list';
+import type { BoardViewMode } from '../lib/board-params';
+
+export type { BoardViewMode };
 
 export interface BoardFiltersBarProps {
   readonly members: readonly MemberSummary[];
   readonly search: string;
+  readonly typeFilter: TaskType | 'all';
   readonly priorityFilter: TaskPriority | 'all';
   readonly assigneeFilter: string;
   readonly viewMode: BoardViewMode;
   readonly onSearchChange: (value: string) => void;
+  readonly onTypeChange: (value: TaskType | 'all') => void;
   readonly onPriorityChange: (value: TaskPriority | 'all') => void;
   readonly onAssigneeChange: (value: string) => void;
   readonly onViewModeChange: (value: BoardViewMode) => void;
 }
 
-/** Search, priority/assignee filters, and Board/List mode switch for Product Board. */
+/** Search, type/priority/assignee filters, and Board/List mode switch for Product Board. */
 export const BoardFiltersBar = ({
   members,
   search,
+  typeFilter,
   priorityFilter,
   assigneeFilter,
   viewMode,
   onSearchChange,
+  onTypeChange,
   onPriorityChange,
   onAssigneeChange,
   onViewModeChange,
@@ -54,6 +66,30 @@ export const BoardFiltersBar = ({
             }}
             placeholder={t('board:searchPlaceholder')}
             className="h-9 pl-10 text-body-sm"
+          />
+        </div>
+
+        <div className="w-36">
+          <Select
+            size="sm"
+            ariaLabel={t('board:allTypes')}
+            value={typeFilter}
+            onValueChange={(val) => {
+              onTypeChange(val as TaskType | 'all');
+            }}
+            options={[
+              { value: 'all', label: t('board:allTypes') },
+              {
+                value: TASK_TYPES.STORY,
+                label: t('board:filterStories'),
+                icon: <BookOpen className="h-3.5 w-3.5 text-info" strokeWidth={1.9} aria-hidden="true" />,
+              },
+              {
+                value: TASK_TYPES.TASK,
+                label: t('board:filterTasks'),
+                icon: <CheckSquare className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+              },
+            ]}
           />
         </div>
 

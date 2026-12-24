@@ -1,10 +1,4 @@
-import {
-  TASK_STATUS_VALUES,
-  TASK_STATUSES,
-  type TaskPriority,
-  type TaskResponse,
-  type TaskStatus,
-} from '@teamloop/contracts';
+import { TASK_STATUS_VALUES, TASK_STATUSES, TASK_TYPES, type TaskResponse, type TaskStatus } from '@teamloop/contracts';
 import { KanbanSquare, Plus } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,11 +16,16 @@ import { useDocumentTitle } from '@/shared/hooks/use-document-title';
 import { productBoardPath } from '@/shared/lib/paths';
 import { Select } from '@/shared/ui/select';
 
-import { BoardFiltersBar, type BoardViewMode } from '../components/board-filters-bar';
+import { BoardFiltersBar } from '../components/board-filters-bar';
 import { BoardListView } from '../components/board-list-view';
 import { KanbanColumn } from '../components/kanban-column';
+import { StoryFocusBar } from '../components/story-focus-bar';
 import { TaskDrawer } from '../components/task-drawer';
+import { useBoardParams } from '../hooks/use-board-params';
 import { useBoardTasksQuery, useUpdateTaskMutation } from '../hooks/use-board-queries';
+import { resolveDropTargetIndex, sortColumnTasks } from '../lib/board-order';
+import { ALL_STORIES_FOCUS, filterBoardTasks, STANDALONE_TASKS_FOCUS } from '../lib/board-params';
+import { buildStoryAccentMap } from '../lib/story-accent';
 
 /** 5-column Talmo Studio Product Kanban Board (backlog · todo · in_progress · in_review · done). */
 export const BoardPage = (): ReactNode => {
@@ -41,10 +40,23 @@ export const BoardPage = (): ReactNode => {
 
   useDocumentTitle(activeProduct ? `${activeProduct.name} · ${t('board:title')}` : t('board:title'));
 
-  const [viewMode, setViewMode] = useState<BoardViewMode>('board');
-  const [search, setSearch] = useState('');
-  const [priorityFilter, setPriorityFilter] = useState<TaskPriority | 'all'>('all');
-  const [assigneeFilter, setAssigneeFilter] = useState<string>('all');
+  const {
+    params: {
+      view: viewMode,
+      q: search,
+      type: typeFilter,
+      priority: priorityFilter,
+      assignee: assigneeFilter,
+      story: storyFocus,
+    },
+    setViewMode,
+    setSearch,
+    setTypeFilter,
+    setPriorityFilter,
+    setAssigneeFilter,
+    setStoryFocus,
+  } = useBoardParams();
+  const [hoveredStoryId, setHoveredStoryId] = useState<string | null>(null);
   const [draggingTask, setDraggingTask] = useState<TaskResponse | null>(null);
   const [drawer, setDrawer] = useState<{
     open: boolean;
@@ -61,48 +73,60 @@ export const BoardPage = (): ReactNode => {
   const updateTaskMutation = useUpdateTaskMutation(activeProductId ?? '');
 
   const allTasks = tasksQuery.data?.items ?? [];
-  const filteredTasks = allTasks.filter((task) => {
-    if (priorityFilter !== 'all' && task.priority !== priorityFilter) {
-      return false;
-    }
-    if (assigneeFilter === 'unassigned' && task.assignee !== null) {
-      return false;
-    }
-    if (assigneeFilter !== 'all' && assigneeFilter !== 'unassigned' && task.assignee?.id !== assigneeFilter) {
-      return false;
-    }
-    if (search.trim().length > 0) {
-      const q = search.trim().toLowerCase();
-      return task.title.toLowerCase().includes(q) || task.key.toLowerCase().includes(q);
-    }
-    return true;
+  const storyAccentMap = buildStoryAccentMap(allTasks);
+  const activeStoryFocus =
+    storyFocus === ALL_STORIES_FOCUS ||
+    storyFocus === STANDALONE_TASKS_FOCUS ||
+    allTasks.some((item) => item.type === TASK_TYPES.STORY && item.id === storyFocus)
+      ? storyFocus
+      : ALL_STORIES_FOCUS;
+  const highlightedStoryId = draggingTask ? null : hoveredStoryId;
+
+  const filteredTasks = filterBoardTasks(allTasks, {
+    q: search,
+    type: typeFilter,
+    priority: priorityFilter,
+    assignee: assigneeFilter,
+    story: activeStoryFocus,
   });
 
   const inProgressCount = allTasks.filter((item) => item.status === TASK_STATUSES.IN_PROGRESS).length;
   const doneCount = allTasks.filter((item) => item.status === TASK_STATUSES.DONE).length;
 
-  const handleDropToColumn = async (targetStatus: TaskStatus, targetIndex: number): Promise<void> => {
+  const handleDropToColumn = async (targetStatus: TaskStatus, visibleGapIndex: number): Promise<void> => {
     if (!draggingTask || !activeProductId) {
       return;
     }
     const moved = draggingTask;
     setDraggingTask(null);
 
-    if (moved.status === targetStatus) {
+    const allColumnTasks = sortColumnTasks(allTasks.filter((item) => item.status === targetStatus));
+    const visibleColumnTasks = sortColumnTasks(filteredTasks.filter((item) => item.status === targetStatus));
+    const targetPosition = resolveDropTargetIndex({
+      allColumnTasks,
+      visibleColumnTasks,
+      movingTask: moved,
+      targetStatus,
+      visibleGapIndex,
+    });
+    if (targetPosition === null) {
       return;
     }
 
+    const isCrossColumn = moved.status !== targetStatus;
     try {
       await updateTaskMutation.mutateAsync({
         taskId: moved.id,
-        body: { status: targetStatus, position: targetIndex, version: moved.version },
+        body: { status: targetStatus, position: targetPosition, version: moved.version },
       });
-      toast.success(
-        t('board:movedToast', {
-          key: moved.key,
-          status: t(`common:statuses.${targetStatus}`),
-        }),
-      );
+      if (isCrossColumn) {
+        toast.success(
+          t('board:movedToast', {
+            key: moved.key,
+            status: t(`common:statuses.${targetStatus}`),
+          }),
+        );
+      }
     } catch (err: unknown) {
       toast.error(isApiError(err) ? err.message : t('common:states.errorTitle'));
     }
@@ -134,6 +158,10 @@ export const BoardPage = (): ReactNode => {
       </div>
     );
   }
+
+  const activeDrawerTask = drawer.task
+    ? (allTasks.find((item) => item.id === drawer.task?.id) ?? drawer.task)
+    : undefined;
 
   return (
     <div>
@@ -175,13 +203,23 @@ export const BoardPage = (): ReactNode => {
       <BoardFiltersBar
         members={activeProduct.members}
         search={search}
+        typeFilter={typeFilter}
         priorityFilter={priorityFilter}
         assigneeFilter={assigneeFilter}
         viewMode={viewMode}
         onSearchChange={setSearch}
+        onTypeChange={setTypeFilter}
         onPriorityChange={setPriorityFilter}
         onAssigneeChange={setAssigneeFilter}
         onViewModeChange={setViewMode}
+      />
+
+      <StoryFocusBar
+        allTasks={allTasks}
+        storyAccentMap={storyAccentMap}
+        selectedFocus={activeStoryFocus}
+        onSelectFocus={setStoryFocus}
+        onHoverStory={setHoveredStoryId}
       />
 
       {tasksQuery.isPending ? (
@@ -203,6 +241,8 @@ export const BoardPage = (): ReactNode => {
           <BoardListView
             productName={activeProduct.name}
             tasks={filteredTasks}
+            allTasks={allTasks}
+            storyAccentMap={storyAccentMap}
             onOpenTask={(task) => {
               setDrawer((prev) => ({ open: true, status: task.status, task, key: prev.key + 1 }));
             }}
@@ -210,16 +250,18 @@ export const BoardPage = (): ReactNode => {
         )
       ) : (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-5">
-          {TASK_STATUS_VALUES.map((status) => {
-            const colTasks = filteredTasks
-              .filter((item) => item.status === status)
-              .sort((a, b) => a.position - b.position);
+          {TASK_STATUS_VALUES.map((status, columnIndex) => {
+            const colTasks = sortColumnTasks(filteredTasks.filter((item) => item.status === status));
             return (
               <KanbanColumn
                 key={status}
                 status={status}
                 tasks={colTasks}
-                draggingTaskId={draggingTask?.id ?? null}
+                index={columnIndex}
+                draggingTask={draggingTask}
+                storyAccentMap={storyAccentMap}
+                highlightedStoryId={highlightedStoryId}
+                onHoverStory={setHoveredStoryId}
                 onQuickAdd={(colStatus) => {
                   setDrawer((prev) => ({ open: true, status: colStatus, key: prev.key + 1 }));
                 }}
@@ -249,8 +291,12 @@ export const BoardPage = (): ReactNode => {
         }}
         productId={activeProduct.id}
         members={activeProduct.members}
+        allTasks={allTasks}
         initialStatus={drawer.status}
-        {...(drawer.task ? { task: drawer.task } : {})}
+        onSelectTask={(nextTask) => {
+          setDrawer((prev) => ({ open: true, status: nextTask.status, task: nextTask, key: prev.key + 1 }));
+        }}
+        {...(activeDrawerTask ? { task: activeDrawerTask } : {})}
       />
     </div>
   );

@@ -4,9 +4,11 @@ import {
   CreateTaskRequestSchema,
   TASK_PRIORITIES,
   TASK_STATUSES,
+  TASK_TYPES,
   type TaskPriority,
   type TaskResponse,
   type TaskStatus,
+  type TaskType,
   type UpdateTaskRequest,
   UpdateTaskRequestSchema,
 } from '@teamloop/contracts';
@@ -35,16 +37,21 @@ export interface TaskDrawerFormState {
   readonly isDeleting: boolean;
   readonly formError: string | null;
   readonly titleError: string;
+  readonly activeType: TaskType;
+  readonly activeParentId: string | null;
   readonly activeStatus: TaskStatus;
   readonly activePriority: TaskPriority;
   readonly activeAssigneeId: string | null;
   readonly activeDueOn: string;
+  readonly activeDescription: string;
   readonly titleField: UseFormRegisterReturn<'title'>;
-  readonly descriptionField: UseFormRegisterReturn<'description'>;
+  readonly setType: (type: TaskType) => void;
+  readonly setParentId: (parentId: string | null) => void;
   readonly setStatus: (status: TaskStatus) => void;
   readonly setPriority: (priority: TaskPriority) => void;
   readonly setAssigneeId: (assigneeId: string | null) => void;
   readonly setDueOn: (dueOn: string | null) => void;
+  readonly setDescription: (description: string) => void;
   readonly submit: (event?: BaseSyntheticEvent) => Promise<void>;
   readonly deleteTask: () => Promise<boolean>;
 }
@@ -70,6 +77,8 @@ export const useTaskDrawerForm = ({
     resolver: zodResolver(CreateTaskRequestSchema),
     mode: 'onSubmit',
     defaultValues: {
+      type: TASK_TYPES.TASK,
+      parentId: null,
       title: '',
       description: '',
       status: initialStatus,
@@ -83,6 +92,8 @@ export const useTaskDrawerForm = ({
     resolver: zodResolver(UpdateTaskRequestSchema),
     mode: 'onSubmit',
     defaultValues: {
+      type: task?.type ?? TASK_TYPES.TASK,
+      parentId: task?.parentId ?? null,
       title: task?.title ?? '',
       description: task?.description ?? '',
       status: task?.status ?? TASK_STATUSES.BACKLOG,
@@ -142,6 +153,10 @@ export const useTaskDrawerForm = ({
     }
   };
 
+  const editType = useWatch({ control: editForm.control, name: 'type' });
+  const createType = useWatch({ control: createForm.control, name: 'type' });
+  const editParentId = useWatch({ control: editForm.control, name: 'parentId' });
+  const createParentId = useWatch({ control: createForm.control, name: 'parentId' });
   const editStatus = useWatch({ control: editForm.control, name: 'status' });
   const createStatus = useWatch({ control: createForm.control, name: 'status' });
   const editPriority = useWatch({ control: editForm.control, name: 'priority' });
@@ -150,6 +165,8 @@ export const useTaskDrawerForm = ({
   const createAssigneeId = useWatch({ control: createForm.control, name: 'assigneeId' });
   const editDueOn = useWatch({ control: editForm.control, name: 'dueOn' });
   const createDueOn = useWatch({ control: createForm.control, name: 'dueOn' });
+  const editDescription = useWatch({ control: editForm.control, name: 'description' });
+  const createDescription = useWatch({ control: createForm.control, name: 'description' });
 
   const rawTitleErr = isEditing ? editForm.formState.errors.title?.message : createForm.formState.errors.title?.message;
   const titleError = !rawTitleErr
@@ -165,12 +182,34 @@ export const useTaskDrawerForm = ({
     isDeleting: deleteMutation.isPending,
     formError,
     titleError,
+    activeType: isEditing ? (editType ?? task.type) : (createType ?? TASK_TYPES.TASK),
+    activeParentId: isEditing ? (editParentId ?? null) : (createParentId ?? null),
     activeStatus: isEditing ? (editStatus ?? task.status) : (createStatus ?? initialStatus),
     activePriority: isEditing ? (editPriority ?? task.priority) : (createPriority ?? TASK_PRIORITIES.MEDIUM),
     activeAssigneeId: isEditing ? (editAssigneeId ?? null) : (createAssigneeId ?? null),
     activeDueOn: (isEditing ? editDueOn : createDueOn) ?? '',
+    activeDescription: (isEditing ? editDescription : createDescription) ?? '',
     titleField: isEditing ? editForm.register('title') : createForm.register('title'),
-    descriptionField: isEditing ? editForm.register('description') : createForm.register('description'),
+    setType: (nextType) => {
+      if (isEditing) {
+        editForm.setValue('type', nextType);
+        if (nextType === TASK_TYPES.STORY) {
+          editForm.setValue('parentId', null);
+        }
+      } else {
+        createForm.setValue('type', nextType);
+        if (nextType === TASK_TYPES.STORY) {
+          createForm.setValue('parentId', null);
+        }
+      }
+    },
+    setParentId: (parentId) => {
+      if (isEditing) {
+        editForm.setValue('parentId', parentId);
+      } else {
+        createForm.setValue('parentId', parentId);
+      }
+    },
     setStatus: (st) => {
       if (isEditing) {
         editForm.setValue('status', st);
@@ -197,6 +236,13 @@ export const useTaskDrawerForm = ({
         editForm.setValue('dueOn', dueOn);
       } else {
         createForm.setValue('dueOn', dueOn);
+      }
+    },
+    setDescription: (description) => {
+      if (isEditing) {
+        editForm.setValue('description', description);
+      } else {
+        createForm.setValue('description', description);
       }
     },
     submit: (event) => (isEditing ? handleUpdate(event) : handleCreate(event)),

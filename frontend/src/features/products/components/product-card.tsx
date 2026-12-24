@@ -59,13 +59,11 @@ export const ProductCard = ({
 
   return (
     <m.article
-      initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.985 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: MOTION.DURATION_CARD, delay: index * MOTION.STAGGER_CARD, ease: MOTION.EASE_OUT_EXPO }}
-      className={cn(
-        'flex flex-col justify-between p-5 transition-transform duration-200 hover:-translate-y-0.5',
-        isFeatured ? 'app-ink-card' : 'app-card',
-      )}
+      {...(prefersReduced ? {} : { whileHover: { y: -2, transition: { duration: MOTION.DURATION_FAST } } })}
+      className={cn('flex flex-col justify-between p-5', isFeatured ? 'app-ink-card' : 'app-card')}
     >
       <div>
         <div className="flex items-start justify-between gap-2">

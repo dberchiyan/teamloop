@@ -1,8 +1,7 @@
-import { type MemberResponse, type TeamResponse, type UserRole } from '@teamloop/contracts';
+import { type MemberResponse, type TeamResponse } from '@teamloop/contracts';
 import { Plus, UserPlus, Users } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
 import { useAccess, useCurrentUser } from '@/features/auth';
@@ -21,6 +20,7 @@ import { MemberFormDialog } from '../components/member-form-dialog';
 import { TeamCard } from '../components/team-card';
 import { TeamFormDialog } from '../components/team-form-dialog';
 import { TeamPeopleSection } from '../components/team-people-section';
+import { useTeamParams } from '../hooks/use-team-params';
 import {
   useDeleteMemberMutation,
   useDeleteTeamMutation,
@@ -28,19 +28,13 @@ import {
   useTeamsQuery,
 } from '../hooks/use-team-queries';
 
-type TeamTab = 'teams' | 'people';
-
 /** Talmo Studio Team page with Teams and People tabs, role filters, and inline roster management. */
 export const TeamPage = (): ReactNode => {
   const { t } = useTranslation(['team', 'common']);
   useDocumentTitle(t('team:title'));
   const { canAccess } = useAccess();
   const { data: currentUser } = useCurrentUser();
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const activeTab: TeamTab = searchParams.get('tab') === 'people' ? 'people' : 'teams';
-  const [roleFilter, setRoleFilter] = useState<UserRole | 'all'>('all');
-  const [search, setSearch] = useState('');
+  const { activeTab, roleFilter, search, setTab, setRoleFilter, setSearch } = useTeamParams();
 
   const [teamDialog, setTeamDialog] = useState<{ open: boolean; team?: TeamResponse; key: number }>({
     open: false,
@@ -73,10 +67,6 @@ export const TeamPage = (): ReactNode => {
     }
     return true;
   });
-
-  const setTab = (tab: TeamTab): void => {
-    setSearchParams(tab === 'people' ? { tab: 'people' } : {}, { replace: true });
-  };
 
   const handleConfirmDeleteTeam = async (): Promise<void> => {
     if (!deletingTeam) {
