@@ -25,13 +25,13 @@ test.describe.serial('Auth UI flow', () => {
 
     await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible();
 
-    // Toggle theme and verify .dark class switches cleanly.
+    // Toggle theme via account menu and verify .dark class switches cleanly.
     const hadDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
-    await page.getByRole('button', { name: 'Toggle color theme' }).click();
+    await page.getByRole('button', { name: 'Open account menu' }).click();
+    await page.getByRole('radio', { name: hadDark ? 'Light' : 'Dark' }).click();
     await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(!hadDark);
 
-    // Sign out via account menu.
-    await page.getByRole('button', { name: 'Open account menu' }).click();
+    // Sign out from the open account menu.
     await page.getByRole('menuitem', { name: 'Sign out' }).click();
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 

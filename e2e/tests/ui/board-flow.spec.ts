@@ -70,9 +70,18 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await page.getByRole('button', { name: 'Add task to Backlog' }).click();
     const taskDialog = page.getByRole('dialog');
     await taskDialog.getByLabel('Task title', { exact: true }).fill('Ship Kanban board animations');
-    await taskDialog.getByRole('button', { name: 'High', exact: true }).click();
-    await taskDialog.getByRole('button', { name: 'Taras Melnyk' }).click();
-    await taskDialog.getByLabel('Description', { exact: true }).fill('Smooth spring reflow and drawer transitions.');
+    await taskDialog.getByRole('combobox', { name: 'Priority' }).click();
+    await page.getByRole('option', { name: 'High', exact: true }).click();
+    await taskDialog.getByRole('combobox', { name: 'Owner' }).click();
+    await page.getByRole('option', { name: 'Taras Melnyk' }).click();
+    await taskDialog.getByRole('button', { name: 'Due date' }).click();
+    await taskDialog.getByRole('button', { name: 'Today', exact: true }).click();
+    await taskDialog
+      .getByLabel('Description', { exact: true })
+      .fill('**Smooth** spring reflow and *drawer* transitions.');
+    await taskDialog.getByRole('tab', { name: 'Preview' }).click();
+    await expect(taskDialog.locator('strong', { hasText: 'Smooth' })).toBeVisible();
+    await taskDialog.getByRole('tab', { name: 'Write' }).click();
     await taskDialog.getByRole('button', { name: 'Create' }).click();
 
     await expect(
@@ -81,7 +90,8 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
 
     // 4. Open task drawer, move stage to In Progress, then verify in List view.
     await page.getByRole('button', { name: /Ship Kanban board animations/ }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'In Progress', exact: true }).click();
+    await page.getByRole('dialog').getByRole('combobox', { name: 'Workflow stage' }).click();
+    await page.getByRole('option', { name: 'In Progress', exact: true }).click();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(
       page.getByRole('region', { name: 'In Progress' }).getByRole('button', { name: /Ship Kanban board animations/ }),
@@ -92,11 +102,60 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await expect(page.getByRole('button', { name: 'Ship Kanban board animations' })).toBeVisible();
     await page.getByRole('radio', { name: 'Board' }).click();
 
-    // 5. Delete task via drawer confirmation dialog.
+    // 5. Add checklist items, verify badge on card, post a comment, inspect history, then delete task.
     await page.getByRole('button', { name: /Ship Kanban board animations/ }).click();
-    await page.getByRole('button', { name: 'Delete task' }).click();
+    const activeDrawer = page.getByRole('dialog');
+
+    await activeDrawer.getByLabel('Add checklist item').fill('Verify drag indicator line');
+    await activeDrawer.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(activeDrawer.getByRole('checkbox', { name: 'Verify drag indicator line' })).toBeVisible();
+
+    await activeDrawer.getByLabel('Add checklist item').fill('Check dark mode focus ring');
+    await activeDrawer.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(activeDrawer.getByRole('checkbox', { name: 'Check dark mode focus ring' })).toBeVisible();
+
+    await activeDrawer.getByRole('checkbox', { name: 'Verify drag indicator line' }).click();
+    await expect(activeDrawer.getByLabel('1 of 2 checklist items completed')).toBeVisible();
+
+    await activeDrawer.getByLabel('Add a comment').fill('Verified spring reflow in Chrome and Safari.');
+    await activeDrawer.getByRole('button', { name: 'Post comment' }).click();
+    await expect(activeDrawer.getByText('Verified spring reflow in Chrome and Safari.')).toBeVisible();
+
+    await activeDrawer.getByRole('tab', { name: /History/ }).click();
+    await expect(activeDrawer.getByText(/moved stage from Backlog to In Progress/)).toBeVisible();
+
+    await activeDrawer.getByRole('tab', { name: /Comments/ }).click();
+    await activeDrawer.getByRole('button', { name: 'Delete comment' }).click();
+    await expect(activeDrawer.getByText('No comments yet. Start the thread below.')).toBeVisible();
+
+    await activeDrawer.getByRole('button', { name: 'Cancel' }).click();
+    await expect(
+      page.getByRole('region', { name: 'In Progress' }).getByLabel('1 of 2 checklist items completed'),
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: /Ship Kanban board animations/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Delete task' }).click();
     await page.getByRole('button', { name: 'Delete task' }).last().click();
     await expect(page.getByRole('button', { name: /Ship Kanban board animations/ })).toHaveCount(0);
+
+    // 5b. Create a Story, add a child task inside it, and verify story child counter badge on the board.
+    await page.getByRole('button', { name: 'Add task to To Do' }).click();
+    const storyCreateDialog = page.getByRole('dialog');
+    await storyCreateDialog.getByRole('radio', { name: 'Story' }).click();
+    await storyCreateDialog.getByLabel('Task title', { exact: true }).fill('Onboarding Story');
+    await storyCreateDialog.getByRole('button', { name: 'Create' }).click();
+    await expect(
+      page.getByRole('region', { name: 'To Do' }).getByRole('button', { name: /Onboarding Story/ }),
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: /Onboarding Story/ }).click();
+    const storyDrawer = page.getByRole('dialog');
+    await storyDrawer.getByLabel('Create task in story').fill('Build welcome modal');
+    await storyDrawer.getByRole('region', { name: 'Tasks in this story' }).getByRole('button', { name: 'Add' }).click();
+    await expect(storyDrawer.getByRole('button', { name: /Build welcome modal/ })).toBeVisible();
+    await storyDrawer.getByRole('button', { name: 'Cancel' }).click();
+
+    await expect(page.getByRole('region', { name: 'To Do' }).getByLabel('0 of 1 linked tasks done')).toBeVisible();
 
     // 6. Open Command Palette via Search button and jump back to Overview.
     await page.getByRole('button', { name: 'Search...' }).click();
