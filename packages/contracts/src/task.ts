@@ -32,12 +32,50 @@ export const TASK_PRIORITY_VALUES = Object.values(TASK_PRIORITIES) as [TaskPrior
 
 export const TaskPrioritySchema = z.enum(TASK_PRIORITY_VALUES).meta({ id: 'TaskPriority' });
 
+export const TASK_TYPES = {
+  TASK: 'task',
+  STORY: 'story',
+} as const;
+
+export type TaskType = (typeof TASK_TYPES)[keyof typeof TASK_TYPES];
+
+export const TASK_TYPE_VALUES = Object.values(TASK_TYPES) as [TaskType, ...TaskType[]];
+
+export const TaskTypeSchema = z.enum(TASK_TYPE_VALUES).meta({ id: 'TaskType' });
+
+export const TASK_ACTIVITY_ACTIONS = {
+  CREATED: 'created',
+  STATUS_CHANGED: 'status_changed',
+  PRIORITY_CHANGED: 'priority_changed',
+  ASSIGNEE_CHANGED: 'assignee_changed',
+  DUE_DATE_CHANGED: 'due_date_changed',
+  TITLE_CHANGED: 'title_changed',
+  DESCRIPTION_CHANGED: 'description_changed',
+  TYPE_CHANGED: 'type_changed',
+  PARENT_CHANGED: 'parent_changed',
+} as const;
+
+export type TaskActivityAction = (typeof TASK_ACTIVITY_ACTIONS)[keyof typeof TASK_ACTIVITY_ACTIONS];
+
+export const TASK_ACTIVITY_ACTION_VALUES = Object.values(TASK_ACTIVITY_ACTIONS) as [
+  TaskActivityAction,
+  ...TaskActivityAction[],
+];
+
 export const TASK_LIMITS = {
   TITLE_MIN: 2,
   TITLE_MAX: 180,
   DESCRIPTION_MAX: 4_000,
+  COMMENT_MIN: 1,
+  COMMENT_MAX: 2_000,
+  CHECKLIST_TITLE_MIN: 1,
+  CHECKLIST_TITLE_MAX: 180,
+  ACTIVITY_VALUE_MAX: 240,
   SEARCH_MAX: 100,
   MAX_BOARD_TASKS: 500,
+  MAX_COMMENTS_PER_TASK: 200,
+  MAX_CHECKLIST_ITEMS_PER_TASK: 50,
+  MAX_ACTIVITY_EVENTS: 200,
   MAX_TASK_NUMBER: 1_000_000,
   MAX_POSITION: 1_000_000,
   MAX_VERSION: 1_000_000,
@@ -69,6 +107,10 @@ export const TaskResponseSchema = z
     productName: z.string().max(PRODUCT_LIMITS.NAME_MAX),
     number: z.number().int().min(1).max(TASK_LIMITS.MAX_TASK_NUMBER),
     key: z.string().max(TASK_LIMITS.KEY_MAX),
+    type: TaskTypeSchema,
+    parentId: UuidSchema.nullable(),
+    parentKey: z.string().max(TASK_LIMITS.KEY_MAX).nullable(),
+    parentTitle: z.string().max(TASK_LIMITS.TITLE_MAX).nullable(),
     title: z.string().max(TASK_LIMITS.TITLE_MAX),
     description: z.string().max(TASK_LIMITS.DESCRIPTION_MAX),
     status: TaskStatusSchema,
@@ -77,6 +119,11 @@ export const TaskResponseSchema = z
     assignee: TaskAssigneeSchema.nullable(),
     dueOn: UtcDaySchema.nullable(),
     createdBy: UuidSchema.nullable(),
+    commentCount: z.number().int().min(0).max(TASK_LIMITS.MAX_COMMENTS_PER_TASK),
+    checklistTotal: z.number().int().min(0).max(TASK_LIMITS.MAX_CHECKLIST_ITEMS_PER_TASK),
+    checklistCompleted: z.number().int().min(0).max(TASK_LIMITS.MAX_CHECKLIST_ITEMS_PER_TASK),
+    childTotal: z.number().int().min(0).max(TASK_LIMITS.MAX_BOARD_TASKS),
+    childDone: z.number().int().min(0).max(TASK_LIMITS.MAX_BOARD_TASKS),
     version: z.number().int().min(0).max(TASK_LIMITS.MAX_VERSION),
     createdAt: IsoInstantSchema,
     updatedAt: IsoInstantSchema,
@@ -95,6 +142,8 @@ export const TaskBoardResponseSchema = z
 export type TaskBoardResponse = z.infer<typeof TaskBoardResponseSchema>;
 
 export const TaskListQuerySchema = z.object({
+  type: TaskTypeSchema.optional(),
+  parentId: UuidSchema.optional(),
   status: TaskStatusSchema.optional(),
   priority: TaskPrioritySchema.optional(),
   assigneeId: UuidSchema.optional(),
@@ -105,6 +154,8 @@ export type TaskListQuery = z.infer<typeof TaskListQuerySchema>;
 
 export const CreateTaskRequestSchema = z
   .object({
+    type: TaskTypeSchema.default(TASK_TYPES.TASK),
+    parentId: UuidSchema.nullable().optional(),
     title: z
       .string()
       .trim()
@@ -122,6 +173,8 @@ export type CreateTaskRequest = z.infer<typeof CreateTaskRequestSchema>;
 
 export const UpdateTaskRequestSchema = z
   .object({
+    type: TaskTypeSchema.optional(),
+    parentId: UuidSchema.nullable().optional(),
     title: z
       .string()
       .trim()

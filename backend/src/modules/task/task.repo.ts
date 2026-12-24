@@ -1,4 +1,12 @@
-import { TASK_LIMITS, type TaskPriority, type TaskStatus } from '@teamloop/contracts';
+import {
+  TASK_LIMITS,
+  type TaskPriority,
+  TaskPrioritySchema,
+  type TaskStatus,
+  TaskStatusSchema,
+  type TaskType,
+  UserRoleSchema,
+} from '@teamloop/contracts';
 import { and, asc, count, eq, sql } from 'drizzle-orm';
 
 import type { TxHost } from '#common/db/tx-host.js';
@@ -8,9 +16,16 @@ import { tasks } from '#db/schema/task.schema.js';
 import { teamMembers } from '#db/schema/team.schema.js';
 
 import type { PositionUpdate } from './task.position.js';
-import { taskColumns, type TaskFilter, type TaskRecord, taskWhere, toTaskRecord } from './task.record.js';
+import {
+  type TaskChildRecord,
+  taskColumns,
+  type TaskFilter,
+  type TaskRecord,
+  taskWhere,
+  toTaskRecord,
+} from './task.record.js';
 
-export type { TaskAssigneeRecord, TaskFilter, TaskRecord } from './task.record.js';
+export type { TaskAssigneeRecord, TaskChildRecord, TaskFilter, TaskRecord } from './task.record.js';
 
 /** CORE-22 & DATA-1..5: Tenant-scoped task board repository with atomic sequence allocation. */
 export class TaskRepo {
@@ -47,6 +62,51 @@ export class TaskRepo {
       .from(tasks)
       .where(and(eq(tasks.tenantId, tenantId), eq(tasks.productId, productId)));
     return row?.total ?? 0;
+  }
+
+  public async countChildren(tenantId: string, productId: string, parentId: string): Promise<number> {
+    const [row] = await this.txHost.db
+      .select({ total: count() })
+      .from(tasks)
+      .where(and(eq(tasks.tenantId, tenantId), eq(tasks.productId, productId), eq(tasks.parentId, parentId)));
+    return row?.total ?? 0;
+  }
+
+  public async findChildrenByParent(tenantId: string, productId: string, parentId: string): Promise<TaskChildRecord[]> {
+    const rows = await this.txHost.db
+      .select({
+        id: tasks.id,
+        productCode: products.code,
+        number: tasks.number,
+        title: tasks.title,
+        status: tasks.status,
+        priority: tasks.priority,
+        assigneeId: users.id,
+        assigneeFullName: users.fullName,
+        assigneeRole: users.role,
+      })
+      .from(tasks)
+      .innerJoin(products, and(eq(products.tenantId, tasks.tenantId), eq(products.id, tasks.productId)))
+      .leftJoin(users, and(eq(users.tenantId, tasks.tenantId), eq(users.id, tasks.assigneeId)))
+      .where(and(eq(tasks.tenantId, tenantId), eq(tasks.productId, productId), eq(tasks.parentId, parentId)))
+      .orderBy(asc(tasks.position), asc(tasks.createdAt))
+      .limit(TASK_LIMITS.MAX_BOARD_TASKS);
+
+    return rows.map((row) => ({
+      id: row.id,
+      key: `${row.productCode}-${row.number}`,
+      title: row.title,
+      status: TaskStatusSchema.parse(row.status),
+      priority: TaskPrioritySchema.parse(row.priority),
+      assignee:
+        row.assigneeId && row.assigneeFullName && row.assigneeRole
+          ? {
+              id: row.assigneeId,
+              fullName: row.assigneeFullName,
+              role: UserRoleSchema.parse(row.assigneeRole),
+            }
+          : null,
+    }));
   }
 
   /** SEC-21: Atomically increment product.task_seq inside the write transaction to avoid duplicate task keys. */
@@ -96,6 +156,8 @@ export class TaskRepo {
     readonly tenantId: string;
     readonly productId: string;
     readonly number: number;
+    readonly type: TaskType;
+    readonly parentId: string | null;
     readonly title: string;
     readonly description: string;
     readonly status: TaskStatus;
@@ -112,6 +174,8 @@ export class TaskRepo {
         tenantId: input.tenantId,
         productId: input.productId,
         number: input.number,
+        type: input.type,
+        parentId: input.parentId,
         title: input.title,
         description: input.description,
         status: input.status,
@@ -137,6 +201,8 @@ export class TaskRepo {
     readonly tenantId: string;
     readonly productId: string;
     readonly taskId: string;
+    readonly type: TaskType;
+    readonly parentId: string | null;
     readonly title: string;
     readonly description: string;
     readonly status: TaskStatus;
@@ -151,6 +217,8 @@ export class TaskRepo {
     const updated = await this.txHost.db
       .update(tasks)
       .set({
+        type: input.type,
+        parentId: input.parentId,
         title: input.title,
         description: input.description,
         status: input.status,

@@ -93,4 +93,26 @@ export const can = {
     }
     return perms.isOwnTask(principal.tenantId, args.productId, args.taskId, principal.userId);
   }),
+
+  /** Project manager or comment author deleting a task comment (404 on foreign tenant/task). */
+  deleteTaskComment: policy(['productId', 'taskId', 'commentId'], async (principal, args, perms) => {
+    orNotFound(await perms.isTenantTaskComment(principal.tenantId, args.productId, args.taskId, args.commentId));
+    if (principal.hasAuthority(USER_ROLES.PROJECT_MANAGER)) {
+      return true;
+    }
+    const isOnTeam = await perms.isUserOnProductTeam(principal.tenantId, args.productId, principal.userId);
+    if (!isOnTeam) {
+      return false;
+    }
+    return perms.isOwnTaskComment(principal.tenantId, args.productId, args.taskId, args.commentId, principal.userId);
+  }),
+
+  /** Any product team member (or project manager) updating or deleting a checklist item (404 on foreign tenant/task). */
+  accessTaskChecklistItem: policy(['productId', 'taskId', 'itemId'], async (principal, args, perms) => {
+    orNotFound(await perms.isTenantTaskChecklistItem(principal.tenantId, args.productId, args.taskId, args.itemId));
+    if (principal.hasAuthority(USER_ROLES.PROJECT_MANAGER)) {
+      return true;
+    }
+    return perms.isUserOnProductTeam(principal.tenantId, args.productId, principal.userId);
+  }),
 } as const;

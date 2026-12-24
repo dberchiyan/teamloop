@@ -37,6 +37,11 @@
   },
   "task": {
     "assigneeNotInTeam": "Assignee must belong to the product team.",
-    "boardLimitReached": "This product board has reached the maximum task limit."
+    "boardLimitReached": "This product board has reached the maximum task limit.",
+    "commentLimitReached": "This task has reached the maximum comment limit.",
+    "checklistLimitReached": "This task has reached the maximum checklist item limit.",
+    "parentMustBeStory": "Only a story in this product can contain child tasks.",
+    "storyCannotHaveParent": "A story cannot be nested inside another story.",
+    "storyHasChildTasks": "Unlink all child tasks before converting this story into a task."
   }
 }

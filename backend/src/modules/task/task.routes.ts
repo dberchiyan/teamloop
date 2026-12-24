@@ -24,9 +24,14 @@ import { getPrincipal, toActor } from '#common/security/principal.js';
 
 import type { TaskRecord } from './task.repo.js';
 import type { TaskService } from './task.service.js';
+import type { TaskChecklistService } from './task-checklist.service.js';
+import { mountTaskSubresourceRoutes } from './task-subresources.routes.js';
+import type { TaskTimelineService } from './task-timeline.service.js';
 
 export interface TaskRoutesDeps {
   readonly taskService: TaskService;
+  readonly timelineService: TaskTimelineService;
+  readonly checklistService: TaskChecklistService;
   readonly catalog: RouteCatalog;
   readonly auth: RouteAuthMiddlewares;
 }
@@ -38,6 +43,10 @@ const toTaskResponse = (record: TaskRecord): TaskResponse => ({
   productName: record.productName,
   number: record.number,
   key: record.key,
+  type: record.type,
+  parentId: record.parentId,
+  parentKey: record.parentKey,
+  parentTitle: record.parentTitle,
   title: record.title,
   description: record.description,
   status: record.status,
@@ -48,6 +57,11 @@ const toTaskResponse = (record: TaskRecord): TaskResponse => ({
     : null,
   dueOn: record.dueOn,
   createdBy: record.createdBy,
+  commentCount: record.commentCount,
+  checklistTotal: record.checklistTotal,
+  checklistCompleted: record.checklistCompleted,
+  childTotal: record.childTotal,
+  childDone: record.childDone,
   version: record.version,
   createdAt: record.createdAt.toISOString(),
   updatedAt: record.updatedAt.toISOString(),
@@ -114,7 +128,7 @@ const deleteTaskRoute = defineRoute({
   request: { params: ProductTaskParamsSchema },
 });
 
-/** CORE-20: HTTP routes for product Kanban board tasks. */
+/** CORE-20: HTTP routes for product Kanban board tasks, comments, activity history, and checklists. */
 export const createTaskRoutes = (deps: TaskRoutesDeps): OpenAPIHono => {
   const router = createRouter();
   const basePath = '/api/v1/products';
@@ -124,6 +138,8 @@ export const createTaskRoutes = (deps: TaskRoutesDeps): OpenAPIHono => {
     const { productId } = ProductIdParamSchema.parse(c.req.param());
     const query = TaskListQuerySchema.parse(c.req.query());
     const items = await deps.taskService.list(principal.tenantId, productId, {
+      ...(query.type !== undefined ? { type: query.type } : {}),
+      ...(query.parentId !== undefined ? { parentId: query.parentId } : {}),
       ...(query.status !== undefined ? { status: query.status } : {}),
       ...(query.priority !== undefined ? { priority: query.priority } : {}),
       ...(query.assigneeId !== undefined ? { assigneeId: query.assigneeId } : {}),
@@ -143,6 +159,8 @@ export const createTaskRoutes = (deps: TaskRoutesDeps): OpenAPIHono => {
       principal.tenantId,
       productId,
       {
+        type: req.type,
+        parentId: req.parentId ?? null,
         title: req.title,
         description: req.description,
         status: req.status,
@@ -171,6 +189,8 @@ export const createTaskRoutes = (deps: TaskRoutesDeps): OpenAPIHono => {
       productId,
       taskId,
       {
+        ...(req.type !== undefined ? { type: req.type } : {}),
+        ...(req.parentId !== undefined ? { parentId: req.parentId } : {}),
         ...(req.title !== undefined ? { title: req.title } : {}),
         ...(req.description !== undefined ? { description: req.description } : {}),
         ...(req.status !== undefined ? { status: req.status } : {}),
@@ -190,6 +210,13 @@ export const createTaskRoutes = (deps: TaskRoutesDeps): OpenAPIHono => {
     const { productId, taskId } = ProductTaskParamsSchema.parse(c.req.param());
     await deps.taskService.remove(principal.tenantId, productId, taskId, toActor(principal));
     return c.body(null, HTTP_STATUS.NO_CONTENT);
+  });
+
+  mountTaskSubresourceRoutes(router, basePath, {
+    timelineService: deps.timelineService,
+    checklistService: deps.checklistService,
+    catalog: deps.catalog,
+    auth: deps.auth,
   });
 
   return router;
