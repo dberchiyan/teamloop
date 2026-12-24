@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SSH_HOST="${LANDING_SSH_HOST:?Set LANDING_SSH_HOST (e.g. osdb-prod)}"
+SSH_HOST="${LANDING_SSH_HOST:?Set LANDING_SSH_HOST (e.g. db-prod)}"
 REMOTE_LANDING_DIR="${LANDING_REMOTE_DIR:-/usr/local/apps/teamloop/landing/build}"
 REMOTE_FRONTEND_DIR="${FRONTEND_REMOTE_DIR:-/usr/local/apps/teamloop/frontend/build}"
 LIVE_URL="${SITE_URL:-https://teamloop.dberchiyan.com}"

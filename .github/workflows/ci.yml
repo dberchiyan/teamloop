@@ -50,6 +50,17 @@ jobs:
             echo "Tracked .env file detected: $TRACKED_ENV"
             exit 1
           fi
+      - name: Run static repo guardrail checks
+        run: |
+          if [ -f .agents/skills/prove-it-works/scripts/check-guards.sh ]; then
+            bash .agents/skills/prove-it-works/scripts/check-guards.sh .
+          else
+            ! grep -rnE '(^|[[:space:]])--|/\*' backend/src/db/migrations/
+            ! grep -rnE '/\*' frontend/src/theme/ landing/src/styles/
+            ! grep -rnE '(^|[^[:alnum:]_-])max-(sm|md|lg|xl|2xl):' frontend/src/
+            ! grep -rnE '(100vw|[0-9]+vh([^[:alpha:]]|$))' frontend/src/
+            ! grep -rnE '[[:space:]]style=|define:vars' landing/src/
+          fi
       - name: Run npm production dependency audit (high+)
         run: npm audit --omit=dev --audit-level=high
       - name: Write security summary
@@ -150,6 +161,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run build -w @teamloop/contracts
+      - run: npm run test:unit -w frontend
       - run: npm run build -w frontend
       - run: npm run i18n:check -w frontend
       - run: npm run api:check -w frontend

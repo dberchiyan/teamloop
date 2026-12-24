@@ -7,10 +7,12 @@ install:
 check:
 	npm run check
 	npm run test:unit -w backend
+	npm run test:unit -w frontend
 	npm run i18n:check -w backend
 	npm run openapi:check -w backend
 	npm run i18n:check -w frontend
 	npm run api:check -w frontend
+	@if [ -f .agents/skills/prove-it-works/scripts/check-guards.sh ]; then bash .agents/skills/prove-it-works/scripts/check-guards.sh .; fi
 
 test-e2e:
 	npm test -w e2e

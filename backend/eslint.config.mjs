@@ -31,7 +31,7 @@ export default tseslint.config(
             {
               group: ['../../*'],
               message:
-                '02-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
+                'code-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
             },
           ],
         },
@@ -66,7 +66,7 @@ export default tseslint.config(
             {
               group: ['../../*'],
               message:
-                '02-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
+                'code-style: Use Node subpath imports (#common/*, #db/*, #i18n/*, #modules/*) instead of ../../ chains.',
             },
             {
               group: ['#common/security/principal*', '**/common/security/principal*'],

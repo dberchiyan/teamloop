@@ -1,4 +1,4 @@
-import { PRODUCT_STATUSES, TASK_PRIORITIES, TASK_STATUSES, USER_ROLES } from '@teamloop/contracts';
+import { PRODUCT_STATUSES, USER_ROLES } from '@teamloop/contracts';
 import { eq } from 'drizzle-orm';
 
 import { loadConfig } from '../common/config/env.js';
@@ -10,6 +10,7 @@ import { tenants, users } from './schema/auth.schema.js';
 import { products } from './schema/product.schema.js';
 import { tasks } from './schema/task.schema.js';
 import { teamMembers, teams } from './schema/team.schema.js';
+import { buildSeedTasks } from './seed-tasks.js';
 
 const DEMO_PASSWORD = 'Password123!';
 const DEMO_TENANT_SLUG = 'teamloop-studio';
@@ -38,7 +39,7 @@ const runSeed = async (): Promise<void> => {
         .limit(1);
 
       if (existingTenant) {
-        console.log('Demo workspace already seeded; skipping.');
+        logger.info({ slug: DEMO_TENANT_SLUG }, 'Demo workspace already seeded; skipping.');
         return;
       }
 
@@ -176,170 +177,20 @@ const runSeed = async (): Promise<void> => {
         throw new Error('Failed to seed products.');
       }
 
-      await txHost.db.insert(tasks).values([
-        {
+      await txHost.db.insert(tasks).values(
+        buildSeedTasks({
           tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 1,
-          title: 'Define OKLCH warm-stone palette and dark theme reveal',
-          description: 'Match light and dark tokens with inset hairline borders and circular ViewTransition.',
-          status: TASK_STATUSES.DONE,
-          priority: TASK_PRIORITIES.HIGH,
-          position: 0,
-          assigneeId: devId,
-          dueOn: '2026-12-10',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: devId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 2,
-          title: 'Verify role-based policies and RLS tenant isolation',
-          description: 'Run automated API checks for foreign tenant 404 and non-team 403.',
-          status: TASK_STATUSES.IN_REVIEW,
-          priority: TASK_PRIORITIES.URGENT,
-          position: 0,
-          assigneeId: qaId,
-          dueOn: '2026-12-12',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: qaId,
-          updatedBy: qaId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 3,
-          title: 'Implement Kanban drag-and-drop with FLIP reflow',
-          description: 'Smooth tilt on pickup, drop zone highlight, optimistic reorder with rollback.',
-          status: TASK_STATUSES.IN_PROGRESS,
-          priority: TASK_PRIORITIES.HIGH,
-          position: 0,
-          assigneeId: devId,
-          dueOn: '2026-12-14',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: devId,
-          updatedBy: devId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 4,
-          title: 'Add keyboard navigation and focus restoration in task drawer',
-          description: 'Ensure Escape closes detached drawer and restores trigger focus cleanly.',
-          status: TASK_STATUSES.IN_PROGRESS,
-          priority: TASK_PRIORITIES.MEDIUM,
-          position: 1,
-          assigneeId: qaId,
-          dueOn: '2026-12-15',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: pmId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 5,
-          title: 'Build ⌘K command palette across products and board tasks',
-          description: 'Support arrow key movement, Enter jump, and quick navigation shortcuts.',
-          status: TASK_STATUSES.TODO,
-          priority: TASK_PRIORITIES.MEDIUM,
-          position: 0,
-          assigneeId: devId,
-          dueOn: '2026-12-18',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: pmId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 6,
-          title: 'Audit WCAG 2.2 AA contrast across badges and ink cards',
-          description: 'Validate 4.5:1 text contrast in both light stone and deep dark modes.',
-          status: TASK_STATUSES.TODO,
-          priority: TASK_PRIORITIES.LOW,
-          position: 1,
-          assigneeId: qaId,
-          dueOn: '2026-12-20',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: qaId,
-          updatedBy: qaId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: studioProduct.id,
-          number: 7,
-          title: 'Explore sprint velocity sparkline breakdown per team',
-          description: 'Collect weekly completion snapshots for overview telemetry.',
-          status: TASK_STATUSES.BACKLOG,
-          priority: TASK_PRIORITIES.LOW,
-          position: 0,
-          assigneeId: null,
-          dueOn: null,
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: pmId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: mobileProduct.id,
-          number: 1,
-          title: 'Design bottom sheet swipe-to-dismiss interaction',
-          description: 'Snap back with spring physics below threshold; dismiss cleanly above.',
-          status: TASK_STATUSES.IN_PROGRESS,
-          priority: TASK_PRIORITIES.HIGH,
-          position: 0,
-          assigneeId: dev2Id,
-          dueOn: '2026-12-16',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: dev2Id,
-        },
-        {
-          tenantId: tenant.id,
-          productId: mobileProduct.id,
-          number: 2,
-          title: 'Test offline retry banner on flaky mobile networks',
-          description: 'Verify graceful recovery without stale state duplication.',
-          status: TASK_STATUSES.TODO,
-          priority: TASK_PRIORITIES.MEDIUM,
-          position: 0,
-          assigneeId: qaId,
-          dueOn: '2026-12-19',
-          createdAt: now,
-          updatedAt: now,
-          createdBy: qaId,
-          updatedBy: qaId,
-        },
-        {
-          tenantId: tenant.id,
-          productId: mobileProduct.id,
-          number: 3,
-          title: 'Draft push notification digest cadence',
-          description: 'Morning summary for assigned tasks due within 48 hours.',
-          status: TASK_STATUSES.BACKLOG,
-          priority: TASK_PRIORITIES.LOW,
-          position: 0,
-          assigneeId: null,
-          dueOn: null,
-          createdAt: now,
-          updatedAt: now,
-          createdBy: pmId,
-          updatedBy: pmId,
-        },
-      ]);
+          studioProductId: studioProduct.id,
+          mobileProductId: mobileProduct.id,
+          pmId,
+          devId,
+          dev2Id,
+          qaId,
+          now,
+        }),
+      );
 
-      console.log('Seeded demo workspace: pm@teamloop.dev / dev@teamloop.dev / qa@teamloop.dev');
+      logger.info({ tenantId: tenant.id, slug: DEMO_TENANT_SLUG }, 'Seeded local demo workspace');
     });
   } finally {
     await pool.end();

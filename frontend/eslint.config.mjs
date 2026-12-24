@@ -105,7 +105,7 @@ export default tseslint.config(
         {
           paths: [
             { name: 'framer-motion', message: 'MOT-1: Use motion/react instead of framer-motion.' },
-            { name: 'gsap', message: 'FE-00: GSAP is not used; use motion/react or CSS.' },
+            { name: 'gsap', message: 'MOT-1: GSAP is not used; use motion/react or CSS.' },
           ],
           patterns: [
             {
@@ -136,7 +136,7 @@ export default tseslint.config(
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['src/shared/config/env.ts', 'src/app/main.tsx'],
+    ignores: ['src/shared/config/env.ts', 'src/app/main.tsx', 'src/**/*.unit.test.ts'],
     rules: {
       'no-magic-numbers': ['error', { ignore: [-1, 0, 1, 2], ignoreArrayIndexes: true, ignoreDefaultValues: true }],
     },
