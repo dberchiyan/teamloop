@@ -76,37 +76,35 @@ export const TaskHistoryList = ({ isPending, activities, formatTimestamp }: Task
   };
 
   if (isPending) {
-    return <div className="h-16 animate-pulse rounded-[14px] bg-surface-2" />;
+    return <div className="h-16 animate-pulse rounded-[12px] bg-raised" />;
   }
 
   if (activities.length === 0) {
-    return (
-      <p className="rounded-[14px] bg-surface-2 px-3.5 py-3 text-body-sm text-muted app-hairline">
-        {t('board:drawer.emptyHistory')}
-      </p>
-    );
+    return <p className="py-1 text-caption font-medium text-muted">{t('board:drawer.emptyHistory')}</p>;
   }
 
   return (
-    <ol className="relative space-y-3 border-l border-line pl-4">
-      {activities.map((item) => {
-        const actorName = item.actor?.fullName ?? t('board:drawer.unknownActor');
-        return (
-          <li key={item.id} className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2 border-surface bg-brand"
-            />
-            <p className="text-body-sm font-medium text-fg">
-              <strong className="font-semibold text-fg">{actorName}</strong>{' '}
-              <span className="text-muted">{describeActivity(item)}</span>
-            </p>
-            <time dateTime={item.createdAt} className="mt-0.5 block text-micro font-medium text-muted">
-              {formatTimestamp(item.createdAt)}
-            </time>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="rounded-[12px] bg-raised px-4 py-3.5 app-hairline">
+      <ol className="relative space-y-3 border-l border-line pl-4">
+        {activities.map((item) => {
+          const actorName = item.actor?.fullName ?? t('board:drawer.unknownActor');
+          return (
+            <li key={item.id} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2 border-raised bg-brand"
+              />
+              <p className="text-body-sm font-medium text-fg">
+                <strong className="font-semibold text-fg">{actorName}</strong>{' '}
+                <span className="text-muted">{describeActivity(item)}</span>
+              </p>
+              <time dateTime={item.createdAt} className="mt-0.5 block text-micro font-medium text-muted">
+                {formatTimestamp(item.createdAt)}
+              </time>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 };

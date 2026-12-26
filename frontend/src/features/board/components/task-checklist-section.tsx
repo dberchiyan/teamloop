@@ -81,7 +81,7 @@ export const TaskChecklistSection = ({ productId, taskId }: TaskChecklistSection
   };
 
   return (
-    <section aria-label={t('board:drawer.checklistTitle')} className="mt-5 border-t border-line pt-5">
+    <section aria-label={t('board:drawer.checklistTitle')} className="rounded-[16px] bg-surface-2/55 p-4 app-hairline">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <CheckSquare className="h-4 w-4 text-muted" strokeWidth={1.8} aria-hidden="true" />
@@ -91,8 +91,8 @@ export const TaskChecklistSection = ({ productId, taskId }: TaskChecklistSection
           <span
             aria-label={t('board:checklistCountLabel', { completed, total })}
             className={cn(
-              'inline-flex h-6 items-center rounded-pill px-2.5 text-caption font-bold',
-              isAllDone ? 'bg-good-soft text-good' : 'bg-surface-2 text-fg app-hairline',
+              'inline-flex h-6 items-center rounded-pill px-2.5 text-caption tabular-nums font-bold',
+              isAllDone ? 'bg-good-soft text-good' : 'bg-raised text-fg app-hairline',
             )}
           >
             {completed}/{total}
@@ -112,19 +112,17 @@ export const TaskChecklistSection = ({ productId, taskId }: TaskChecklistSection
         </div>
       ) : null}
 
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-3">
         {timelineQuery.isPending ? (
-          <div className="h-10 animate-pulse rounded-[12px] bg-surface-2" />
+          <div className="h-10 animate-pulse rounded-[12px] bg-raised" />
         ) : items.length === 0 ? (
-          <p className="rounded-[12px] bg-surface-2 px-3 py-2.5 text-caption font-medium text-muted app-hairline">
-            {t('board:drawer.checklistEmpty')}
-          </p>
+          <p className="py-1 text-caption font-medium text-muted">{t('board:drawer.checklistEmpty')}</p>
         ) : (
           <ul className="space-y-1.5">
             {items.map((item) => (
               <li
                 key={item.id}
-                className="group flex items-center justify-between gap-2 rounded-[12px] bg-surface-2 px-3 py-2 app-hairline transition-colors hover:bg-surface-3"
+                className="group flex items-center justify-between gap-2 rounded-[12px] bg-raised px-3 py-2 app-hairline transition-shadow hover:shadow-task"
               >
                 <button
                   type="button"
@@ -170,7 +168,7 @@ export const TaskChecklistSection = ({ productId, taskId }: TaskChecklistSection
           </ul>
         )}
 
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex items-center gap-2 border-t border-line/80 pt-3">
           <Input
             id="task-checklist-input"
             aria-label={t('board:drawer.checklistAddLabel')}

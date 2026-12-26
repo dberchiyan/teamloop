@@ -3,6 +3,7 @@ import {
   TASK_PRIORITY_VALUES,
   TASK_TYPES,
   type TaskPriority,
+  type TaskResponse,
   type TaskType,
 } from '@teamloop/contracts';
 import { BookOpen, CheckSquare, Columns3, List, Search } from 'lucide-react';
@@ -14,32 +15,44 @@ import { SegmentedControl } from '@/shared/ui/segmented-control';
 import { Select } from '@/shared/ui/select';
 
 import type { BoardViewMode } from '../lib/board-params';
+import type { StoryAccentStyle } from '../lib/story-accent';
+import { StoryFilterPopover } from './story-filter-popover';
 
 export type { BoardViewMode };
 
 export interface BoardFiltersBarProps {
   readonly members: readonly MemberSummary[];
+  readonly allTasks: readonly TaskResponse[];
+  readonly storyAccentMap: ReadonlyMap<string, StoryAccentStyle>;
   readonly search: string;
+  readonly storyFocus: string;
   readonly typeFilter: TaskType | 'all';
   readonly priorityFilter: TaskPriority | 'all';
   readonly assigneeFilter: string;
   readonly viewMode: BoardViewMode;
   readonly onSearchChange: (value: string) => void;
+  readonly onStoryFocusChange: (value: string) => void;
+  readonly onHoverStory: (storyId: string | null) => void;
   readonly onTypeChange: (value: TaskType | 'all') => void;
   readonly onPriorityChange: (value: TaskPriority | 'all') => void;
   readonly onAssigneeChange: (value: string) => void;
   readonly onViewModeChange: (value: BoardViewMode) => void;
 }
 
-/** Search, type/priority/assignee filters, and Board/List mode switch for Product Board. */
+/** Search, searchable Story filter, type/priority/assignee filters, and Board/List mode switch. */
 export const BoardFiltersBar = ({
   members,
+  allTasks,
+  storyAccentMap,
   search,
+  storyFocus,
   typeFilter,
   priorityFilter,
   assigneeFilter,
   viewMode,
   onSearchChange,
+  onStoryFocusChange,
+  onHoverStory,
   onTypeChange,
   onPriorityChange,
   onAssigneeChange,
@@ -68,6 +81,14 @@ export const BoardFiltersBar = ({
             className="h-9 pl-10 text-body-sm"
           />
         </div>
+
+        <StoryFilterPopover
+          allTasks={allTasks}
+          storyAccentMap={storyAccentMap}
+          selectedFocus={storyFocus}
+          onSelectFocus={onStoryFocusChange}
+          onHoverStory={onHoverStory}
+        />
 
         <div className="w-36">
           <Select

@@ -151,8 +151,8 @@ export const RichDescriptionEditor = ({
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/80 px-2.5 py-1.5">
-        <div role="toolbar" aria-label={labels.write} className="flex flex-wrap items-center gap-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/80 px-2.5 py-1.5 sm:flex-nowrap">
+        <div role="toolbar" aria-label={labels.write} className="flex flex-wrap items-center gap-0.5 sm:flex-nowrap">
           {INLINE_ACTIONS.map(({ action, icon: Icon }) => (
             <button
               key={action}

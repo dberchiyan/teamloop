@@ -94,61 +94,70 @@ export const TaskActivityPanel = ({ productId, taskId }: TaskActivityPanelProps)
   };
 
   return (
-    <section aria-label={t('board:drawer.tabsLabel')} className="mt-6 border-t border-line pt-5">
-      <div
-        role="tablist"
-        aria-label={t('board:drawer.tabsLabel')}
-        className="inline-flex items-center gap-1 rounded-pill bg-surface-2 p-1 app-hairline"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'comments'}
-          onClick={() => {
-            setActiveTab('comments');
-          }}
-          className={cn(
-            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill px-3 text-caption font-semibold transition-colors',
-            activeTab === 'comments' ? 'bg-raised text-fg shadow-card' : 'text-muted hover:text-fg',
-          )}
-        >
-          <MessageSquare className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-          {t('board:drawer.commentsTab')}
-          <span className="rounded-full bg-surface-3 px-1.5 py-0.5 text-micro font-bold">{comments.length}</span>
-        </button>
+    <section aria-label={t('board:drawer.tabsLabel')} className="rounded-[16px] bg-surface-2/55 p-4 app-hairline">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <MessageSquare className="h-4 w-4 text-muted" strokeWidth={1.8} aria-hidden="true" />
+          <span className="text-label text-muted">{t('board:drawer.activityHeading')}</span>
+        </div>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'history'}
-          onClick={() => {
-            setActiveTab('history');
-          }}
-          className={cn(
-            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill px-3 text-caption font-semibold transition-colors',
-            activeTab === 'history' ? 'bg-raised text-fg shadow-card' : 'text-muted hover:text-fg',
-          )}
+        <div
+          role="tablist"
+          aria-label={t('board:drawer.tabsLabel')}
+          className="inline-flex items-center gap-1 rounded-pill bg-surface-3 p-0.5"
         >
-          <History className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-          {t('board:drawer.historyTab')}
-          <span className="rounded-full bg-surface-3 px-1.5 py-0.5 text-micro font-bold">{activities.length}</span>
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'comments'}
+            onClick={() => {
+              setActiveTab('comments');
+            }}
+            className={cn(
+              'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-pill px-2.5 text-caption font-semibold transition-colors',
+              activeTab === 'comments' ? 'bg-raised text-fg shadow-task' : 'text-muted hover:text-fg',
+            )}
+          >
+            <MessageSquare className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
+            {t('board:drawer.commentsTab')}
+            <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-micro tabular-nums font-bold">
+              {comments.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'history'}
+            onClick={() => {
+              setActiveTab('history');
+            }}
+            className={cn(
+              'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-pill px-2.5 text-caption font-semibold transition-colors',
+              activeTab === 'history' ? 'bg-raised text-fg shadow-task' : 'text-muted hover:text-fg',
+            )}
+          >
+            <History className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
+            {t('board:drawer.historyTab')}
+            <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-micro tabular-nums font-bold">
+              {activities.length}
+            </span>
+          </button>
+        </div>
       </div>
 
       {activeTab === 'comments' ? (
-        <div role="tabpanel" className="mt-4 space-y-3.5">
+        <div role="tabpanel" className="mt-3.5 space-y-3">
           {timelineQuery.isPending ? (
-            <div className="h-16 animate-pulse rounded-[14px] bg-surface-2" />
+            <div className="h-16 animate-pulse rounded-[12px] bg-raised" />
           ) : comments.length === 0 ? (
-            <p className="rounded-[14px] bg-surface-2 px-3.5 py-3 text-body-sm text-muted app-hairline">
-              {t('board:drawer.emptyComments')}
-            </p>
+            <p className="py-1 text-caption font-medium text-muted">{t('board:drawer.emptyComments')}</p>
           ) : (
             <ul className="space-y-2.5">
               {comments.map((comment) => {
                 const authorName = comment.author?.fullName ?? t('board:drawer.unknownActor');
                 return (
-                  <li key={comment.id} className="rounded-[14px] bg-surface-2 px-3.5 py-3 app-hairline">
+                  <li key={comment.id} className="rounded-[12px] bg-raised px-3.5 py-3 app-hairline">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
                         {comment.author ? (
@@ -193,8 +202,10 @@ export const TaskActivityPanel = ({ productId, taskId }: TaskActivityPanelProps)
             </ul>
           )}
 
-          <div className="space-y-2 pt-1">
-            <Label htmlFor="task-comment-input">{t('board:drawer.commentLabel')}</Label>
+          <div className="space-y-2 border-t border-line/80 pt-3">
+            <Label htmlFor="task-comment-input" className="sr-only">
+              {t('board:drawer.commentLabel')}
+            </Label>
             <Textarea
               id="task-comment-input"
               rows={2}
@@ -211,7 +222,8 @@ export const TaskActivityPanel = ({ productId, taskId }: TaskActivityPanelProps)
                 {commentError}
               </p>
             ) : null}
-            <div className="flex items-center justify-end">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-micro font-medium text-muted">{t('board:drawer.commentShortcutHint')}</span>
               <Button
                 variant="secondary"
                 size="sm"

@@ -14,6 +14,8 @@ export interface DialogProps {
   readonly title: string;
   readonly description?: string;
   readonly variant?: 'modal' | 'drawer' | 'finder';
+  readonly drawerSize?: 'md' | 'wide';
+  readonly bodyClassName?: string;
   readonly children: ReactNode;
   readonly footer?: ReactNode;
   readonly headerExtra?: ReactNode;
@@ -26,6 +28,8 @@ export const Dialog = ({
   title,
   description,
   variant = 'modal',
+  drawerSize = 'md',
+  bodyClassName,
   children,
   footer,
   headerExtra,
@@ -90,7 +94,13 @@ export const Dialog = ({
                   !isFinder &&
                     !isMobile &&
                     isDrawer &&
-                    'top-2.5 right-2.5 bottom-2.5 w-[min(30rem,calc(100%-1.25rem))] rounded-xl app-drawer',
+                    drawerSize === 'wide' &&
+                    'top-2.5 right-2.5 bottom-2.5 w-[min(60rem,calc(100%-1.5rem))] rounded-xl app-drawer',
+                  !isFinder &&
+                    !isMobile &&
+                    isDrawer &&
+                    drawerSize !== 'wide' &&
+                    'top-2.5 right-2.5 bottom-2.5 w-[min(42rem,calc(100%-1.5rem))] rounded-xl app-drawer',
                   !isFinder &&
                     !isMobile &&
                     !isDrawer &&
@@ -132,7 +142,9 @@ export const Dialog = ({
                   </div>
                 )}
 
-                <div className={cn('flex-1 overflow-y-auto', isFinder ? 'p-0' : 'px-6 py-5')}>{children}</div>
+                <div className={cn('flex-1 overflow-y-auto', isFinder ? 'p-0' : 'px-6 py-5', bodyClassName)}>
+                  {children}
+                </div>
 
                 {footer ? (
                   <div className="flex items-center justify-end gap-2.5 border-t border-line bg-surface px-6 py-3.5">

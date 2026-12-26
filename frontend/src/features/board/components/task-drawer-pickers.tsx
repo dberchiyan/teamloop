@@ -30,6 +30,7 @@ const priorityDotClass: Record<TaskPriority, string> = {
 };
 
 export interface TaskDrawerPickersProps {
+  readonly layout?: 'grid' | 'sidebar';
   readonly members: readonly MemberSummary[];
   readonly stories: readonly TaskResponse[];
   readonly type: TaskType;
@@ -50,6 +51,7 @@ export interface TaskDrawerPickersProps {
 
 /** Compact Talmo pickers: Type (Task/Story) + optional Parent Story, followed by 2x2 Stage/Priority/Owner/Due grid. */
 export const TaskDrawerPickers = ({
+  layout = 'grid',
   members,
   stories,
   type,
@@ -116,16 +118,17 @@ export const TaskDrawerPickers = ({
 
   const showParentPicker = type === TASK_TYPES.TASK && stories.length > 0;
   const selectedParentStory = parentId ? stories.find((story) => story.id === parentId) : undefined;
+  const isSidebar = layout === 'sidebar';
 
   return (
-    <div className="space-y-3.5">
-      <div className={cn('grid grid-cols-1 gap-3.5', showParentPicker && 'sm:grid-cols-2')}>
+    <div className={cn(isSidebar ? 'space-y-4' : 'space-y-3.5')}>
+      <div className={cn('grid grid-cols-1 gap-3.5', !isSidebar && showParentPicker && 'sm:grid-cols-2')}>
         <div>
           <Label>{t('board:drawer.itemType')}</Label>
           <div
             role="radiogroup"
             aria-label={t('board:drawer.itemType')}
-            className="mt-1.5 grid h-11 grid-cols-2 gap-1 rounded-[12px] bg-surface-2 p-1 app-hairline-2"
+            className="mt-1.5 grid h-10 grid-cols-2 gap-1 rounded-[12px] bg-raised/70 p-1 app-hairline-2"
           >
             <button
               type="button"
@@ -160,7 +163,7 @@ export const TaskDrawerPickers = ({
             </button>
           </div>
           {isTypeLockedToStory ? (
-            <p className="mt-1 text-micro font-medium text-muted">{t('board:drawer.storyLockedHint')}</p>
+            <p className="mt-1.5 text-micro font-medium leading-snug text-muted">{t('board:drawer.storyLockedHint')}</p>
           ) : null}
         </div>
 
@@ -196,7 +199,7 @@ export const TaskDrawerPickers = ({
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      <div className={cn('grid grid-cols-1 gap-3.5', isSidebar ? 'border-t border-line pt-4' : 'sm:grid-cols-2')}>
         <div>
           <Label htmlFor="task-stage">{t('board:drawer.whereItIs')}</Label>
           <div className="mt-1.5">

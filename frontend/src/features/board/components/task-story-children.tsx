@@ -108,7 +108,7 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
   };
 
   return (
-    <section aria-label={t('board:drawer.storyTasksTitle')} className="mt-5 border-t border-line pt-5">
+    <section aria-label={t('board:drawer.storyTasksTitle')} className="rounded-[16px] bg-surface-2/55 p-4 app-hairline">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-info" strokeWidth={1.8} aria-hidden="true" />
@@ -118,7 +118,7 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
           <span
             aria-label={t('board:storyChildrenCountLabel', { done: doneCount, total })}
             className={cn(
-              'inline-flex h-6 items-center rounded-pill px-2.5 text-caption font-bold',
+              'inline-flex h-6 items-center rounded-pill px-2.5 text-caption tabular-nums font-bold',
               isAllDone ? 'bg-good-soft text-good' : 'bg-info-soft text-info',
             )}
           >
@@ -139,13 +139,11 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
         </div>
       ) : null}
 
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-3">
         {timelineQuery.isPending ? (
-          <div className="h-10 animate-pulse rounded-[12px] bg-surface-2" />
+          <div className="h-10 animate-pulse rounded-[12px] bg-raised" />
         ) : children.length === 0 ? (
-          <p className="rounded-[12px] bg-surface-2 px-3 py-2.5 text-caption font-medium text-muted app-hairline">
-            {t('board:drawer.storyTasksEmpty')}
-          </p>
+          <p className="py-1 text-caption font-medium text-muted">{t('board:drawer.storyTasksEmpty')}</p>
         ) : (
           <ul className="space-y-1.5">
             {children.map((child) => {
@@ -154,7 +152,7 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
               return (
                 <li
                   key={child.id}
-                  className="group flex items-center justify-between gap-2 rounded-[12px] bg-surface-2 px-3 py-2 app-hairline transition-colors hover:bg-surface-3"
+                  className="group flex items-center justify-between gap-2 rounded-[12px] bg-raised px-3 py-2 app-hairline transition-shadow hover:shadow-task"
                 >
                   <button
                     type="button"
@@ -197,34 +195,34 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
           </ul>
         )}
 
-        <div className="flex items-center gap-2 pt-1">
-          <Input
-            id="story-child-task-input"
-            aria-label={t('board:drawer.storyCreateTaskLabel')}
-            maxLength={TASK_LIMITS.TITLE_MAX}
-            placeholder={t('board:drawer.storyCreateTaskPlaceholder')}
-            value={draftTitle}
-            onChange={(event) => {
-              setDraftTitle(event.target.value);
-            }}
-            onKeyDown={handleKeyDown}
-            className="h-9 flex-1 text-body-sm"
-          />
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={createTask.isPending || draftTitle.trim().length < TASK_LIMITS.TITLE_MIN}
-            onClick={() => {
-              void handleQuickCreate();
-            }}
-          >
-            <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            {t('board:drawer.checklistAdd')}
-          </Button>
-        </div>
+        <div className="space-y-2 border-t border-line/80 pt-3">
+          <div className="flex items-center gap-2">
+            <Input
+              id="story-child-task-input"
+              aria-label={t('board:drawer.storyCreateTaskLabel')}
+              maxLength={TASK_LIMITS.TITLE_MAX}
+              placeholder={t('board:drawer.storyCreateTaskPlaceholder')}
+              value={draftTitle}
+              onChange={(event) => {
+                setDraftTitle(event.target.value);
+              }}
+              onKeyDown={handleKeyDown}
+              className="h-9 flex-1 text-body-sm"
+            />
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={createTask.isPending || draftTitle.trim().length < TASK_LIMITS.TITLE_MIN}
+              onClick={() => {
+                void handleQuickCreate();
+              }}
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+              {t('board:drawer.checklistAdd')}
+            </Button>
+          </div>
 
-        {linkableTasks.length > 0 ? (
-          <div className="pt-0.5">
+          {linkableTasks.length > 0 ? (
             <Select
               size="sm"
               ariaLabel={t('board:drawer.storyLinkExistingLabel')}
@@ -245,8 +243,8 @@ export const TaskStoryChildren = ({ productId, storyId, allTasks, onOpenTask }: 
                 })),
               ]}
             />
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
         {formError ? (
           <p role="alert" className="text-caption font-semibold text-bad">

@@ -19,7 +19,6 @@ import { Select } from '@/shared/ui/select';
 import { BoardFiltersBar } from '../components/board-filters-bar';
 import { BoardListView } from '../components/board-list-view';
 import { KanbanColumn } from '../components/kanban-column';
-import { StoryFocusBar } from '../components/story-focus-bar';
 import { TaskDrawer } from '../components/task-drawer';
 import { useBoardParams } from '../hooks/use-board-params';
 import { useBoardTasksQuery, useUpdateTaskMutation } from '../hooks/use-board-queries';
@@ -202,24 +201,21 @@ export const BoardPage = (): ReactNode => {
 
       <BoardFiltersBar
         members={activeProduct.members}
+        allTasks={allTasks}
+        storyAccentMap={storyAccentMap}
         search={search}
+        storyFocus={activeStoryFocus}
         typeFilter={typeFilter}
         priorityFilter={priorityFilter}
         assigneeFilter={assigneeFilter}
         viewMode={viewMode}
         onSearchChange={setSearch}
+        onStoryFocusChange={setStoryFocus}
+        onHoverStory={setHoveredStoryId}
         onTypeChange={setTypeFilter}
         onPriorityChange={setPriorityFilter}
         onAssigneeChange={setAssigneeFilter}
         onViewModeChange={setViewMode}
-      />
-
-      <StoryFocusBar
-        allTasks={allTasks}
-        storyAccentMap={storyAccentMap}
-        selectedFocus={activeStoryFocus}
-        onSelectFocus={setStoryFocus}
-        onHoverStory={setHoveredStoryId}
       />
 
       {tasksQuery.isPending ? (
