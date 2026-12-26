@@ -1,7 +1,7 @@
 import { FolderKanban, KanbanSquare, LayoutGrid, Users } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 
 import { IdleSessionWarning, useCurrentUser, useLogoutMutation } from '@/features/auth';
 import { useProductsQuery } from '@/features/products';
@@ -20,7 +20,6 @@ import { DesktopPillNav, MobileTabBar, type ShellNavItem } from './shell-nav';
 export const AppLayout = (): ReactNode => {
   const { t } = useTranslation('common');
   const location = useLocation();
-  const navigate = useNavigate();
   const { data: user } = useCurrentUser();
   const logoutMutation = useLogoutMutation();
   const productsQuery = useProductsQuery();
@@ -82,8 +81,11 @@ export const AppLayout = (): ReactNode => {
   ];
 
   const handleLogout = async (): Promise<void> => {
-    await logoutMutation.mutateAsync(undefined);
-    void navigate(PATHS.LOGIN, { replace: true });
+    try {
+      await logoutMutation.mutateAsync(undefined);
+    } finally {
+      window.location.replace(PATHS.HOME);
+    }
   };
 
   return (

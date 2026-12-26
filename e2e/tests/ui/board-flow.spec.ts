@@ -20,7 +20,7 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await page.getByLabel('Work email').fill(email);
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Create workspace' }).click();
-    await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
 
     // 1. Add a developer member and create a team.
     await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: /Team/ }).click();
@@ -161,7 +161,7 @@ test.describe.serial('Team, Product, and Kanban Board UI flow', () => {
     await page.getByRole('button', { name: 'Search...' }).click();
     await page.getByRole('textbox', { name: /Jump to a product/ }).fill('Overview');
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
 
     // Sign out cleanly at end (E2E-13).
     await page.getByRole('button', { name: 'Open account menu' }).click();

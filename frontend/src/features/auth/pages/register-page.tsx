@@ -80,13 +80,16 @@ export const RegisterPage = (): ReactNode => {
   return (
     <div className="flex min-h-dvh flex-col bg-paper px-4 py-6">
       <div className="mx-auto flex w-full max-w-page items-center justify-between">
-        <div className="flex items-center gap-3">
+        <a
+          href={PATHS.HOME}
+          className="flex items-center gap-3 rounded-[12px] outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand"
+        >
           <BrandMark />
           <div>
             <div className="text-wordmark leading-none font-bold text-fg">{t('common:appName')}</div>
             <div className="mt-1 text-micro font-semibold text-muted">{t('common:appTagline')}</div>
           </div>
-        </div>
+        </a>
         <ThemeToggle />
       </div>
 

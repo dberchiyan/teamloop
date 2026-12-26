@@ -1,5 +1,5 @@
 import { type ReactNode, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 
 import { RequireAuth } from '@/features/auth';
 import { RouteErrorBoundary } from '@/shared/components/route-error-boundary';
@@ -58,6 +58,10 @@ export const router = createBrowserRouter([
       {
         path: PATHS.TEAM,
         element: route(<TeamPage />),
+      },
+      {
+        path: '/team',
+        element: <Navigate to={PATHS.TEAM} replace />,
       },
       {
         path: '*',

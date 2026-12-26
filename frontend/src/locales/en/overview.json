@@ -1,5 +1,5 @@
 {
-  "title": "Studio",
+  "title": "Overview",
   "subtitle": "{{products}} products · {{teams}} teams · {{open}} open tasks",
   "kpis": {
     "delivery": "Delivery velocity",

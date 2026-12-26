@@ -23,7 +23,7 @@ test.describe.serial('Auth UI flow', () => {
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Create workspace' }).click();
 
-    await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
 
     // Toggle theme via account menu and verify .dark class switches cleanly.
     const hadDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
@@ -39,7 +39,7 @@ test.describe.serial('Auth UI flow', () => {
     await page.getByLabel('Work email').fill(email);
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Sign in' }).click();
-    await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Open account menu' }).click();
     await page.getByRole('menuitem', { name: 'Sign out' }).click();

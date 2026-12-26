@@ -1,7 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 
 import { getLastApiActivityAt, subscribeApiActivity } from '@/shared/api/client';
 import { PATHS } from '@/shared/lib/paths';
@@ -19,7 +18,6 @@ const CHECK_INTERVAL_MS = 15_000;
 /** NAV-3: Warn signed-in users before idle session expiry and allow extending via /auth/me. */
 export const IdleSessionWarning = (): ReactNode => {
   const { t } = useTranslation('auth');
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: user } = useCurrentUser();
   const logoutMutation = useLogoutMutation();
@@ -72,8 +70,11 @@ export const IdleSessionWarning = (): ReactNode => {
 
   const handleSignOut = async (): Promise<void> => {
     setIsOpen(false);
-    await logoutMutation.mutateAsync(undefined);
-    void navigate(PATHS.LOGIN, { replace: true });
+    try {
+      await logoutMutation.mutateAsync(undefined);
+    } finally {
+      window.location.replace(PATHS.HOME);
+    }
   };
 
   return (

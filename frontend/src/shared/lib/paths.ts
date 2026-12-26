@@ -6,7 +6,7 @@ export const PATHS = {
   PRODUCTS: '/products',
   BOARD: '/board',
   PRODUCT_BOARD: '/products/:productId/board',
-  TEAM: '/team',
+  TEAM: '/teams',
 } as const;
 
 export const productBoardPath = (productId: string): string => `/products/${productId}/board`;
