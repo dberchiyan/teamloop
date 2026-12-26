@@ -5,8 +5,8 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { formatCompactCount, ProductPipelineMeter } from '@/features/products';
 import { RolePill } from '@/shared/components/status-badge';
-import { cn } from '@/shared/lib/cn';
 import { MOTION } from '@/shared/lib/motion';
 import { PATHS, productBoardPath } from '@/shared/lib/paths';
 import { Avatar, AvatarStack } from '@/shared/ui/avatar';
@@ -50,15 +50,9 @@ export const OverviewBento = ({ products, featuredProduct, members }: OverviewBe
           ) : (
             <ul className="mt-4 space-y-2.5">
               {products.map((product) => {
-                const open = product.stats.total - product.stats.done;
-                const progress = product.stats.total > 0 ? product.stats.done / product.stats.total : 0;
-                const stages = [
-                  product.stats.backlog,
-                  product.stats.todo,
-                  product.stats.inProgress,
-                  product.stats.inReview,
-                  product.stats.done,
-                ];
+                const open = Math.max(0, product.stats.total - product.stats.done);
+                const percent =
+                  product.stats.total > 0 ? Math.round((product.stats.done / product.stats.total) * 100) : 0;
                 return (
                   <li
                     key={product.id}
@@ -76,7 +70,7 @@ export const OverviewBento = ({ products, featuredProduct, members }: OverviewBe
                           {product.name}
                         </Link>
                       </div>
-                      <div className="mt-1.5 flex items-center gap-3 text-caption font-semibold text-muted">
+                      <div className="mt-1.5 flex items-center gap-3 text-caption font-semibold text-muted tabular-nums">
                         <span>{product.teamName}</span>
                         <span>·</span>
                         <span>{t('overview:sections.tasksOpen', { count: open })}</span>
@@ -85,21 +79,14 @@ export const OverviewBento = ({ products, featuredProduct, members }: OverviewBe
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <div className="hidden items-center gap-1 sm:flex" aria-hidden="true">
-                        {stages.map((c, sIdx) => (
-                          <span key={sIdx} className={cn('h-2 w-2 rounded-full', c > 0 ? 'bg-brand' : 'bg-well')} />
-                        ))}
+                    <div className="flex items-center justify-between gap-3.5 sm:justify-end">
+                      <div className="flex items-center gap-2.5">
+                        <ProductPipelineMeter stats={product.stats} variant="bar" className="w-32 sm:w-36" />
+                        <span className="text-micro w-9 shrink-0 text-right tabular-nums text-muted">{percent}%</span>
                       </div>
-                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-well">
-                        <m.div
-                          initial={prefersReduced ? false : { scaleX: 0 }}
-                          animate={{ scaleX: progress }}
-                          transition={{ duration: 0.75, ease: MOTION.EASE_OUT_EXPO }}
-                          className="h-full origin-left rounded-full bg-brand"
-                        />
+                      <div className="flex shrink-0 justify-end sm:w-[5.25rem]">
+                        <AvatarStack members={product.members} maxVisible={3} />
                       </div>
-                      <AvatarStack members={product.members} maxVisible={3} />
                     </div>
                   </li>
                 );
@@ -135,15 +122,21 @@ export const OverviewBento = ({ products, featuredProduct, members }: OverviewBe
                 <p className="text-h3 mt-1.5 text-ink-card-fg">{featuredProduct.name}</p>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-[12px] bg-white/[0.05] px-2 py-2">
-                    <div className="text-metric-sm text-ink-card-fg">{featuredProduct.stats.todo}</div>
+                    <div className="text-metric-sm text-ink-card-fg">
+                      {formatCompactCount(featuredProduct.stats.todo)}
+                    </div>
                     <div className="text-label mt-0.5 text-ink-card-muted">{t('common:statuses.todo')}</div>
                   </div>
                   <div className="rounded-[12px] bg-white/[0.05] px-2 py-2">
-                    <div className="text-metric-sm text-ink-card-fg">{featuredProduct.stats.inProgress}</div>
+                    <div className="text-metric-sm text-ink-card-fg">
+                      {formatCompactCount(featuredProduct.stats.inProgress)}
+                    </div>
                     <div className="text-label mt-0.5 text-ink-card-muted">{t('common:statuses.in_progress')}</div>
                   </div>
                   <div className="rounded-[12px] bg-white/[0.05] px-2 py-2">
-                    <div className="text-metric-sm text-ink-card-fg">{featuredProduct.stats.inReview}</div>
+                    <div className="text-metric-sm text-ink-card-fg">
+                      {formatCompactCount(featuredProduct.stats.inReview)}
+                    </div>
                     <div className="text-label mt-0.5 text-ink-card-muted">{t('common:statuses.in_review')}</div>
                   </div>
                 </div>

@@ -192,6 +192,9 @@
   --color-ink-card-line: var(--ink-card-line);
   --color-ink-card-track: var(--ink-card-track);
   --color-ink-card-fill: var(--ink-card-fill);
+  --color-ink-good: var(--story-0-bright);
+  --color-ink-info: var(--story-1-bright);
+  --color-ink-warn: var(--story-2-bright);
 
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);

@@ -12,6 +12,9 @@ import { AvatarStack } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Pill } from '@/shared/ui/pill';
 
+import { formatCompactCount } from '../lib/product-pipeline';
+import { ProductPipelineMeter } from './product-pipeline-meter';
+
 export interface ProductCardProps {
   readonly product: ProductResponse;
   readonly isFeatured?: boolean;
@@ -48,14 +51,6 @@ export const ProductCard = ({
   const ratio = total > 0 ? done / total : 0;
   const percent = Math.round(ratio * 100);
   const dashOffset = RING_CIRCUMFERENCE * (1 - ratio);
-
-  const stageCounts = [
-    product.stats.backlog,
-    product.stats.todo,
-    product.stats.inProgress,
-    product.stats.inReview,
-    product.stats.done,
-  ];
 
   return (
     <m.article
@@ -164,33 +159,18 @@ export const ProductCard = ({
             isFeatured ? 'bg-white/[0.06] ring-1 ring-ink-card-line' : 'bg-surface-2 app-hairline',
           )}
         >
-          <div className="flex items-center justify-between text-caption font-semibold">
-            <span className={isFeatured ? 'text-ink-card-muted' : 'text-muted'}>
+          <div className="flex items-center justify-between gap-2 text-caption font-semibold">
+            <span className={cn('min-w-0 truncate', isFeatured ? 'text-ink-card-muted' : 'text-muted')}>
               {t('products:card.team')}:{' '}
               <strong className={isFeatured ? 'text-ink-card-fg' : 'text-fg'}>{product.teamName}</strong>
             </span>
-            <span className={isFeatured ? 'text-ink-card-fg' : 'text-fg'}>
-              {t('products:card.openTasks', { count: open })} · {t('products:card.doneTasks', { count: done })}
+            <span className={cn('shrink-0 tabular-nums', isFeatured ? 'text-ink-card-fg' : 'text-fg')}>
+              {t('products:card.openTasks', { count: formatCompactCount(open) })} ·{' '}
+              {t('products:card.doneTasks', { count: formatCompactCount(done) })}
             </span>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-1.5" aria-hidden="true">
-            {stageCounts.map((count, stageIdx) => (
-              <span
-                key={stageIdx}
-                className={cn(
-                  'h-1.5 flex-1 rounded-full transition-colors',
-                  count > 0
-                    ? isFeatured
-                      ? 'bg-ink-card-fill'
-                      : 'bg-brand'
-                    : isFeatured
-                      ? 'bg-ink-card-track'
-                      : 'bg-well',
-                )}
-              />
-            ))}
-          </div>
+          <ProductPipelineMeter stats={product.stats} isFeatured={isFeatured} className="mt-2.5" />
         </div>
       </div>
 

@@ -19,7 +19,18 @@
     "completion": "Completion",
     "openTasks": "{{count}} open",
     "doneTasks": "{{count}} done",
-    "noDescription": "No product brief added yet."
+    "noDescription": "No product brief added yet.",
+    "emptyPipeline": "No tasks scheduled yet",
+    "pipelineAria": "{{total}} tasks across stages: {{breakdown}}",
+    "stageTooltip": "{{stage}} · {{count}} ({{share}})",
+    "subOnePercent": "<1%"
+  },
+  "stagesShort": {
+    "done": "Done",
+    "in_review": "Review",
+    "in_progress": "Active",
+    "todo": "To Do",
+    "backlog": "Backlog"
   },
   "form": {
     "createTitle": "New product",
