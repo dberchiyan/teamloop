@@ -172,8 +172,8 @@ export const BoardPage = (): ReactNode => {
           done: doneCount,
         })}
         actions={
-          <>
-            <div className="w-60">
+          <div className="flex w-full items-center justify-between gap-2.5 sm:w-auto">
+            <div className="min-w-0 flex-1 sm:w-60 sm:flex-none">
               <Select
                 size="sm"
                 ariaLabel={t('board:selectProduct')}
@@ -188,6 +188,7 @@ export const BoardPage = (): ReactNode => {
             <MagneticButton
               variant="primary"
               size="md"
+              className="shrink-0"
               onClick={() => {
                 setDrawer((prev) => ({ open: true, status: TASK_STATUSES.BACKLOG, key: prev.key + 1 }));
               }}
@@ -195,7 +196,7 @@ export const BoardPage = (): ReactNode => {
               <Plus className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
               {t('board:addTask')}
             </MagneticButton>
-          </>
+          </div>
         }
       />
 

@@ -114,7 +114,7 @@ export const ProductsPage = (): ReactNode => {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="grid w-full grid-cols-4 gap-1.5 sm:inline-grid sm:w-auto">
           {(['all', ...PRODUCT_STATUS_VALUES] as const).map((status) => {
             const isActive = statusFilter === status;
             return (
@@ -125,11 +125,13 @@ export const ProductsPage = (): ReactNode => {
                   setStatusFilter(status);
                 }}
                 className={cn(
-                  'h-9 cursor-pointer rounded-pill px-3.5 text-body-sm font-semibold transition-colors',
+                  'inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-pill px-2 text-body-sm font-semibold transition-colors sm:px-3.5',
                   isActive ? 'bg-brand text-brand-ink' : 'bg-raised text-muted app-hairline hover:text-fg',
                 )}
               >
-                {status === 'all' ? t('products:filterAll') : t(`common:productStatuses.${status}`)}
+                <span className="truncate">
+                  {status === 'all' ? t('products:filterAll') : t(`common:productStatuses.${status}`)}
+                </span>
               </button>
             );
           })}

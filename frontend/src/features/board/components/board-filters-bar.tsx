@@ -6,13 +6,22 @@ import {
   type TaskResponse,
   type TaskType,
 } from '@teamloop/contracts';
-import { BookOpen, CheckSquare, Columns3, List, Search } from 'lucide-react';
+import { BookOpen, CheckSquare, Columns3, Flag, Layers, List, Search, UserRound, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { cn } from '@/shared/lib/cn';
+import { Avatar } from '@/shared/ui/avatar';
 import { Input } from '@/shared/ui/input';
 import { SegmentedControl } from '@/shared/ui/segmented-control';
 import { Select } from '@/shared/ui/select';
+
+const priorityDotClass: Record<TaskPriority, string> = {
+  low: 'bg-muted/50',
+  medium: 'bg-info',
+  high: 'bg-warn',
+  urgent: 'bg-bad',
+};
 
 import type { BoardViewMode } from '../lib/board-params';
 import type { StoryAccentStyle } from '../lib/story-accent';
@@ -62,7 +71,7 @@ export const BoardFiltersBar = ({
 
   return (
     <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-1 flex-wrap items-center gap-2.5">
+      <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
         <div className="relative w-full sm:w-64">
           <Search
             className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
@@ -82,65 +91,94 @@ export const BoardFiltersBar = ({
           />
         </div>
 
-        <StoryFilterPopover
-          allTasks={allTasks}
-          storyAccentMap={storyAccentMap}
-          selectedFocus={storyFocus}
-          onSelectFocus={onStoryFocusChange}
-          onHoverStory={onHoverStory}
-        />
-
-        <div className="w-36">
-          <Select
-            size="sm"
-            ariaLabel={t('board:allTypes')}
-            value={typeFilter}
-            onValueChange={(val) => {
-              onTypeChange(val as TaskType | 'all');
-            }}
-            options={[
-              { value: 'all', label: t('board:allTypes') },
-              {
-                value: TASK_TYPES.STORY,
-                label: t('board:filterStories'),
-                icon: <BookOpen className="h-3.5 w-3.5 text-info" strokeWidth={1.9} aria-hidden="true" />,
-              },
-              {
-                value: TASK_TYPES.TASK,
-                label: t('board:filterTasks'),
-                icon: <CheckSquare className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
-              },
-            ]}
+        <div className="grid w-full grid-cols-2 gap-2 sm:contents">
+          <StoryFilterPopover
+            className="w-full sm:w-auto"
+            allTasks={allTasks}
+            storyAccentMap={storyAccentMap}
+            selectedFocus={storyFocus}
+            onSelectFocus={onStoryFocusChange}
+            onHoverStory={onHoverStory}
           />
-        </div>
 
-        <div className="w-40">
-          <Select
-            size="sm"
-            ariaLabel={t('board:allPriorities')}
-            value={priorityFilter}
-            onValueChange={(val) => {
-              onPriorityChange(val as TaskPriority | 'all');
-            }}
-            options={[
-              { value: 'all', label: t('board:allPriorities') },
-              ...TASK_PRIORITY_VALUES.map((p) => ({ value: p, label: t(`common:priorities.${p}`) })),
-            ]}
-          />
-        </div>
+          <div className="min-w-0 sm:w-36">
+            <Select
+              size="sm"
+              ariaLabel={t('board:allTypes')}
+              value={typeFilter}
+              onValueChange={(val) => {
+                onTypeChange(val as TaskType | 'all');
+              }}
+              options={[
+                {
+                  value: 'all',
+                  label: t('board:allTypes'),
+                  icon: <Layers className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+                },
+                {
+                  value: TASK_TYPES.STORY,
+                  label: t('board:filterStories'),
+                  icon: <BookOpen className="h-3.5 w-3.5 text-info" strokeWidth={1.9} aria-hidden="true" />,
+                },
+                {
+                  value: TASK_TYPES.TASK,
+                  label: t('board:filterTasks'),
+                  icon: <CheckSquare className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+                },
+              ]}
+            />
+          </div>
 
-        <div className="w-44">
-          <Select
-            size="sm"
-            ariaLabel={t('board:allAssignees')}
-            value={assigneeFilter}
-            onValueChange={onAssigneeChange}
-            options={[
-              { value: 'all', label: t('board:allAssignees') },
-              { value: 'unassigned', label: t('board:unassigned') },
-              ...members.map((m) => ({ value: m.id, label: m.fullName })),
-            ]}
-          />
+          <div className="min-w-0 sm:w-40">
+            <Select
+              size="sm"
+              ariaLabel={t('board:allPriorities')}
+              value={priorityFilter}
+              onValueChange={(val) => {
+                onPriorityChange(val as TaskPriority | 'all');
+              }}
+              options={[
+                {
+                  value: 'all',
+                  label: t('board:allPriorities'),
+                  icon: <Flag className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+                },
+                ...TASK_PRIORITY_VALUES.map((p) => ({
+                  value: p,
+                  label: t(`common:priorities.${p}`),
+                  icon: (
+                    <span aria-hidden="true" className={cn('inline-block h-2 w-2 rounded-full', priorityDotClass[p])} />
+                  ),
+                })),
+              ]}
+            />
+          </div>
+
+          <div className="min-w-0 sm:w-44">
+            <Select
+              size="sm"
+              ariaLabel={t('board:allAssignees')}
+              value={assigneeFilter}
+              onValueChange={onAssigneeChange}
+              options={[
+                {
+                  value: 'all',
+                  label: t('board:allAssignees'),
+                  icon: <Users className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+                },
+                {
+                  value: 'unassigned',
+                  label: t('board:unassigned'),
+                  icon: <UserRound className="h-3.5 w-3.5 text-muted" strokeWidth={1.9} aria-hidden="true" />,
+                },
+                ...members.map((m) => ({
+                  value: m.id,
+                  label: m.fullName,
+                  icon: <Avatar name={m.fullName} role={m.role} size="xs" />,
+                })),
+              ]}
+            />
+          </div>
         </div>
       </div>
 
@@ -149,6 +187,7 @@ export const BoardFiltersBar = ({
         ariaLabel={t('board:title')}
         value={viewMode}
         onChange={onViewModeChange}
+        className="w-full lg:w-auto"
         options={[
           {
             value: 'board',

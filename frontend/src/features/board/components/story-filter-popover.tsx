@@ -14,6 +14,7 @@ export interface StoryFilterPopoverProps {
   readonly selectedFocus: string;
   readonly onSelectFocus: (focus: string) => void;
   readonly onHoverStory: (storyId: string | null) => void;
+  readonly className?: string;
 }
 
 /**
@@ -27,6 +28,7 @@ export const StoryFilterPopover = ({
   selectedFocus,
   onSelectFocus,
   onHoverStory,
+  className,
 }: StoryFilterPopoverProps): ReactNode => {
   const { t } = useTranslation('board');
   const [isOpen, setIsOpen] = useState(false);
@@ -100,7 +102,7 @@ export const StoryFilterPopover = ({
   };
 
   return (
-    <div ref={rootRef} className="relative flex items-center gap-1">
+    <div ref={rootRef} className={cn('relative flex min-w-0 items-center gap-1', className)}>
       <button
         type="button"
         aria-haspopup="listbox"
@@ -117,11 +119,11 @@ export const StoryFilterPopover = ({
           });
         }}
         className={cn(
-          'inline-flex h-9 max-w-[16rem] cursor-pointer items-center gap-2 rounded-[11px] px-3 text-body-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand',
+          'inline-flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-[12px] px-3.5 text-body-sm font-semibold shadow-task transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-initial sm:max-w-[16rem]',
           activeStory
-            ? 'bg-ink-card text-ink-card-fg shadow-task'
+            ? 'bg-ink-card text-ink-card-fg'
             : selectedFocus === STANDALONE_TASKS_FOCUS
-              ? 'bg-brand text-brand-ink shadow-task'
+              ? 'bg-brand text-brand-ink'
               : 'bg-raised text-fg app-hairline-2 hover:bg-surface-2',
         )}
       >

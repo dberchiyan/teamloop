@@ -172,7 +172,7 @@ export const TeamFormDialog = ({ open, onOpenChange, team, members }: TeamFormDi
         {!isEditing && members.length > 0 ? (
           <div>
             <Label>{t('team:team.membersLabel')}</Label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 grid grid-cols-2 gap-2">
               {members.map((member) => {
                 const isSelected = selectedIds.includes(member.id);
                 return (
@@ -184,13 +184,19 @@ export const TeamFormDialog = ({ open, onOpenChange, team, members }: TeamFormDi
                       toggleMember(member.id);
                     }}
                     className={cn(
-                      'inline-flex cursor-pointer items-center gap-2 rounded-pill px-2.5 py-1.5 text-body-sm font-semibold transition-colors',
+                      'flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-pill px-2.5 py-1.5 text-left text-body-sm font-semibold transition-colors',
                       isSelected ? 'bg-brand text-brand-ink' : 'bg-surface-2 text-fg app-hairline hover:bg-well',
                     )}
                   >
-                    <Avatar name={member.fullName} role={member.role} size="sm" />
-                    <span>{member.fullName}</span>
-                    {!isSelected ? <RolePill role={member.role} isCompact /> : null}
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Avatar name={member.fullName} role={member.role} size="sm" />
+                      <span className="truncate">{member.fullName}</span>
+                    </span>
+                    {!isSelected ? (
+                      <span className="shrink-0">
+                        <RolePill role={member.role} isCompact />
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}

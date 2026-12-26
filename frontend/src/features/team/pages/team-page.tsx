@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { useAccess, useCurrentUser } from '@/features/auth';
+import { useProductsQuery } from '@/features/products';
 import { isApiError } from '@/shared/api/api-error';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { EmptyState } from '@/shared/components/empty-state';
@@ -49,6 +50,7 @@ export const TeamPage = (): ReactNode => {
 
   const teamsQuery = useTeamsQuery();
   const membersQuery = useMembersQuery();
+  const productsQuery = useProductsQuery();
   const deleteTeamMutation = useDeleteTeamMutation();
   const deleteMemberMutation = useDeleteMemberMutation();
 
@@ -57,6 +59,7 @@ export const TeamPage = (): ReactNode => {
 
   const teams = teamsQuery.data?.items ?? [];
   const allMembers = membersQuery.data?.items ?? [];
+  const allProducts = productsQuery.data?.items ?? [];
   const filteredMembers = allMembers.filter((member) => {
     if (roleFilter !== 'all' && member.role !== roleFilter) {
       return false;
@@ -176,6 +179,7 @@ export const TeamPage = (): ReactNode => {
               <TeamCard
                 key={team.id}
                 team={team}
+                products={allProducts.filter((product) => product.teamId === team.id)}
                 allMembers={allMembers}
                 canManage={canManageTeams}
                 index={idx}

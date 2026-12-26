@@ -52,7 +52,7 @@ export const PageHeader = ({ title, subtitle, actions }: PageHeaderProps): React
         </h1>
         {subtitle ? <p className="text-body-sm mt-1.5 text-muted">{subtitle}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
+      {actions ? <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">{actions}</div> : null}
     </header>
   );
 };

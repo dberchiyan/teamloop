@@ -48,7 +48,7 @@ export const SegmentedControl = <T extends string>({
               onChange(option.value);
             }}
             className={cn(
-              'relative inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-pill px-3.5 text-body-sm font-semibold transition-colors',
+              'relative inline-flex h-[34px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-pill px-3.5 text-body-sm font-semibold transition-colors',
               isActive ? 'text-fg' : 'text-muted hover:text-fg',
             )}
           >
