@@ -5,6 +5,11 @@ export interface ProofItem {
   readonly label: string;
 }
 
+export interface DemoChapter {
+  readonly name: string;
+  readonly caption: string;
+}
+
 export interface FeatureItem {
   readonly id: string;
   readonly mock: FeatureMockId;
@@ -53,6 +58,12 @@ export interface LandingContent {
     readonly proof: readonly ProofItem[];
     readonly demoHint: string;
     readonly sceneLabel: string;
+    readonly demo: {
+      readonly playLabel: string;
+      readonly pauseLabel: string;
+      readonly chaptersLabel: string;
+      readonly chapters: readonly DemoChapter[];
+    };
   };
   readonly features: {
     readonly eyebrow: string;
@@ -114,7 +125,19 @@ export const LANDING: LandingContent = {
       { value: '0', label: 'Third-party trackers' },
     ],
     demoHint: 'Sign in with a seeded studio account on /login or register your own workspace.',
-    sceneLabel: 'Interactive preview of the Teamloop studio Kanban board with 5 delivery stages',
+    sceneLabel: 'Animated walkthrough of one task moving from To Do to Done on the Teamloop board',
+    demo: {
+      playLabel: 'Play demo',
+      pauseLabel: 'Pause demo',
+      chaptersLabel: 'Demo chapters',
+      chapters: [
+        { name: 'Create', caption: 'A task lands in its story in one line.' },
+        { name: 'Assign', caption: 'One owner, picked from the pod that ships the product.' },
+        { name: 'Move', caption: 'Drag it across 5 clear stages. The board keeps count.' },
+        { name: 'Review', caption: 'Checklist, status, and QA sign-off live in one drawer.' },
+        { name: 'Ship', caption: 'Done closes the story. The whole studio sees it ship.' },
+      ],
+    },
   },
   features: {
     eyebrow: 'Product tour',

@@ -49,14 +49,28 @@ for (const viewport of VIEWPORTS) {
         SITE.appLoginPath,
       );
 
-      // Interactive hero scene controls (LD-3, LD-38)
-      const pauseBtn = page.getByRole('button', { name: 'Pause motion' });
-      await pauseBtn.click();
-      await expect(page.getByRole('button', { name: 'Resume motion' })).toHaveAttribute('aria-pressed', 'true');
+      // Hero demo player: pause control and chapter seeking (LD-3, LD-38)
+      const { demo } = LANDING.hero;
+      const stage = page.locator('[data-demo-stage]');
+      await page.getByRole('button', { name: demo.pauseLabel }).click();
+      await expect(page.getByRole('button', { name: demo.playLabel })).toBeVisible();
 
-      const reviewFilter = page.getByRole('button', { name: 'In Review' });
-      await reviewFilter.click();
-      await expect(reviewFilter).toHaveAttribute('aria-pressed', 'true');
+      const chapterButtons = page.getByRole('list', { name: demo.chaptersLabel }).getByRole('button');
+      await expect(chapterButtons).toHaveCount(demo.chapters.length);
+      for (const chapter of demo.chapters) {
+        const chapterButton = chapterButtons.filter({ hasText: chapter.name });
+        await chapterButton.click();
+        await expect(chapterButton).toHaveAttribute('aria-current', 'step');
+        await expect(stage.locator('[data-demo-caption].is-active')).toHaveText(new RegExp(chapter.caption));
+      }
+
+      // Seeking while paused lands on the first beat of the last chapter: drawer closed, card still in review
+      await expect(stage).toHaveAttribute('data-slot', 'review');
+      await expect(stage).toHaveAttribute('data-checks', '3');
+
+      // Resuming plays the story through to the shipped state
+      await page.getByRole('button', { name: demo.playLabel }).click();
+      await expect(stage).toHaveClass(/is-shipped/);
 
       // Native <dialog> open + Escape close (LD-19)
       const inspectButton = page.getByRole('button', { name: LANDING.features.inspectLabel }).first();
